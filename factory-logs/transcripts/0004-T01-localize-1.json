@@ -8,8 +8,8 @@
   },
   {
    "role": "user",
-   "content": "TASK: Create reading list model and migration\nSTEPS: ['Create ReadingList model with associations to User and Article', 'Create migration for reading_lists table with userId, articleId, and savedAt fields', 'Add unique constraint on (userId, articleId)']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/models/index.js\nbackend/migrations/20220129141319-create-comment.js\nbackend/controllers/articles.js\nbackend/models/Article.js\nbackend/models/User.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/models/Comment.js\nbackend/controllers/comments.js\nfrontend/src/styles.css\nbackend/seeders/20220427123222-create-articles.js\nbackend/controllers/favorites.js\nbackend/migrations/20220129140956-create-user.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+   "content": "TASK: Create reading list model and migration\nSTEPS: ['Create ReadingList model in models/index.js', 'Create migration file to add reading_list table with user_id, article_id, saved_at fields', 'Add associations in ReadingList model']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/models/index.js\nbackend/migrations/20220129141319-create-comment.js\nbackend/controllers/articles.js\nbackend/models/Article.js\nbackend/models/User.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/seeders/20220427123222-create-articles.js\nbackend/models/Comment.js\nfrontend/src/styles.css\nbackend/models/Tag.js\nbackend/controllers/favorites.js\nbackend/controllers/comments.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
   }
  ],
- "reply": "{\"files\":[\"backend/models/index.js\",\"backend/models/Article.js\",\"backend/models/User.js\",\"backend/migrations/20220129140956-create-user.js\"]}"
+ "reply": "{\"files\":[\"backend/models/index.js\",\"backend/models/Article.js\",\"backend/models/User.js\",\"backend/migrations/20220129141319-create-comment.js\"]}"
 }

@@ -1,0 +1,15 @@
+{
+ "model": "event/qwen3-coder-next",
+ "tag": "T04-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Update navigation bar to show reading list count\nSTEPS: ['Fetch reading list count from /api/user/reading-list on auth change', \"Display 'Reading list (N)' in navbar for signed-in users\", 'Hide reading list count for signed-out users']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nfrontend/src/components/Navbar/Navbar.jsx\nfrontend/src/styles.css\nfrontend/src/components/Navbar/DropdownMenu.jsx\nbackend/helper/helpers.js\nbackend/controllers/articles.js\nbackend/index.js\nfrontend/src/components/AuthorInfo/AuthorInfo.jsx\nfrontend/src/components/CommentList/CommentAuthor.jsx\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/routes/user.js\nfrontend/src/components/CommentList/CommentList.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"frontend/src/components/Navbar/Navbar.jsx\",\"frontend/src/components/Navbar/DropdownMenu.jsx\",\"backend/routes/user.js\",\"backend/controllers/articles.js\"]}"
+}

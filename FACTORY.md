@@ -1,6 +1,6 @@
 # FACTORY.md
 
-This change was built by **Proofline**, an automated software factory, with no human-written code. Verdict **FAIL**: 0/8 tasks done, 0 new stories applied, 0 human interventions, wall time 23m 40s.
+This change was built by **Proofline**, an automated software factory, with no human-written code. Verdict **FAIL**: 0/8 tasks done, 0 new stories applied, 0 human interventions, wall time 28m 26s.
 
 ## How the factory works
 
@@ -21,17 +21,18 @@ A deterministic state machine owns the control flow; language models only fill c
 - A test that passes on the old code is rejected as not testing anything. A test the model rewrites must still fail on the old code.
 - Baseline: 12 passed, 0 failed (`npm test --silent`).
 - Final: 12 passed, 0 failed; new failures vs baseline: 0.
+- Browser: started the app and clicked through 1 page(s) at http://localhost:3000/ in headless Chromium, with screenshots in `factory-logs/browser/`: no console errors, crashes or failed requests.
 
 ## Decisions it made, and why
 
 - It asked a person to confirm its assumptions: no answer came, so it kept them on purpose.
-- Assumption (the brief did not say): The 51st article is rejected with a 403 Forbidden status to prevent silent failures and clearly communicate the limit.
-- Assumption (the brief did not say): The 'date saved' is stored as a timestamp (e.g., createdAt) on the reading list entry.
+- Assumption (the brief did not say): The 'Save for later' button is only visible to signed-in users (not signed-out users).
 - Assumption (the brief did not say): The reading list is per-user and isolated; users cannot see others' saved articles.
-- Assumption (the brief did not say): The 'Save for later' button is only visible to authenticated users (i.e., after successful sign-in).
-- Assumption (the brief did not say): Existing functionality (e.g., favorites, comments, profiles) remains unchanged and unaffected by reading list features.
-- Assumption (the brief did not say): The article slug uniquely identifies the article for save/delete operations.
-- Assumption (the brief did not say): The reading list does not affect article availability or visibility elsewhere (e.g., feed, search).
+- Assumption (the brief did not say): The save timestamp is stored at the time of the POST /api/articles/:slug/save request.
+- Assumption (the brief did not say): The 51st article limit is enforced server-side; the frontend should not attempt to save beyond 50.
+- Assumption (the brief did not say): The 'Reading list (N)' count reflects only the number of saved articles, not favorites or other actions.
+- Assumption (the brief did not say): Existing functionality (e.g., favorites, comments, authentication) remains unchanged and unaffected.
+- Assumption (the brief did not say): The slug uniquely identifies an article (as per existing codebase conventions).
 
 ## Where it got stuck, and what the human did
 
@@ -39,17 +40,19 @@ A deterministic state machine owns the control flow; language models only fill c
 
 [1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
 
- [31m❯[39m backend/models/index.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m backend/models/index.t01.test.js [2m([22m[2m0 test[22m[2m)[22m
 
-[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [
-- T02 Add reading list API endpoints: blocked. run deadline reached
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 
+- T02 Add reading list API endpoints: blocked. failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.
+- T03 Add reading list controller with duplicate and limit checks: blocked. failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.
+- T04 Update navigation bar to show reading list count: blocked. task time budget used up
 - Automatic restarts by the supervisor: 0.
 - Human interventions: 0 (each one is logged as an event in `factory-logs/events.jsonl`).
 
 ## Cost
 
-11 model calls, 22755 input + 9165 output tokens:
-- `event/qwen3-coder-next`: 11 ok, 0 failed, 31920 tokens
+21 model calls, 41739 input + 16369 output tokens:
+- `event/qwen3-coder-next`: 21 ok, 0 failed, 58108 tokens
 
 ## Trail
 

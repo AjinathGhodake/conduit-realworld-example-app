@@ -1,0 +1,15 @@
+{
+ "model": "event/qwen3-coder-next",
+ "tag": "T03-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Add reading list controller with duplicate and limit checks\nSTEPS: ['Implement duplicate check to prevent saving same article twice', 'Implement 50-article limit check before saving', 'Return HTTP 403 when limit exceeded or duplicate attempted']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/controllers/articles.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nfrontend/src/services/getArticles.js\nbackend/controllers/favorites.js\nbackend/models/Article.js\nfrontend/src/routes/Article/Article.jsx\nfrontend/src/routes/HomeArticles.jsx\nfrontend/src/styles.css\nbackend/helper/helpers.js\nfrontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\nfrontend/src/components/ArticlesPreview/ArticlesPreview.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"backend/controllers/favorites.js\",\"backend/models/Article.js\",\"backend/helper/helpers.js\",\"frontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\"]}"
+}

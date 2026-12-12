@@ -137,18 +137,15 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 ## What was added (by the factory)
 
 - **R1** On every article page, a signed-in user sees a 'Save for later' button.
-- **R2** Clicking the 'Save for later' button saves the article for the current user.
-- **R3** After saving, the button label changes to 'Saved'.
-- **R4** Clicking the 'Saved' button removes the article from the user's reading list.
-- **R5** A new page at /reading-list shows the user's saved articles.
-- **R6** Saved articles on /reading-list are ordered newest saved first.
-- **R7** Each saved article on /reading-list displays title, author, and date saved.
-- **R8** If the user's reading list is empty, /reading-list shows 'Nothing saved yet'.
-- **R9** The navigation bar shows 'Reading list (N)' for signed-in users, where N is the number of saved articles.
-- **R10** POST /api/articles/:slug/save saves the article for the signed-in user.
-- **R11** DELETE /api/articles/:slug/save removes the article from the signed-in user's reading list.
-- **R12** GET /api/user/reading-list returns the signed-in user's saved articles, newest first.
-- **R13** A user can save at most 50 articles.
+- **R2** Clicking the 'Save for later' button saves the article for the signed-in user.
+- **R3** Clicking the 'Saved' button removes the article from the user's reading list.
+- **R4** A new page at /reading-list displays the user's saved articles.
+- **R5** Saved articles on /reading-list are ordered newest saved first.
+- **R6** The navigation bar shows 'Reading list (N)' for signed-in users, where N is the number of saved articles.
+- **R7** POST /api/articles/:slug/save saves the article for the signed-in user.
+- **R8** DELETE /api/articles/:slug/save removes the article from the user's reading list.
+- **R9** GET /api/user/reading-list returns the user's saved articles.
+- **R10** A user can save at most 50 articles.
 
 Run the tests: `npm test --silent`
 

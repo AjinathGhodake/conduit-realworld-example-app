@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "url": "http://localhost:3000/",
+  "pages": [
+    {
+      "url": "http://localhost:3000/",
+      "title": "Conduit",
+      "status": 200,
+      "errors": [],
+      "screenshot": "page-01.png",
+      "text_chars": 262
+    }
+  ],
+  "problems": [],
+  "skipped": null
+}
