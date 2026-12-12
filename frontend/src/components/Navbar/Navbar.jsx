@@ -1,11 +1,24 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import NavItem from "../NavItem";
 import SourceCodeLink from "../SourceCodeLink";
 import DropdownMenu from "./DropdownMenu";
+import getUser from "../../services/getUser";
 
 function Navbar() {
-  const { isAuth } = useAuth();
+  const { isAuth, headers } = useAuth();
+  const [readingListCount, setReadingListCount] = useState(null);
+
+  useEffect(() => {
+    if (isAuth) {
+      getUser({ headers }).then((data) => {
+        if (data && typeof data.readingListCount === "number") {
+          setReadingListCount(data.readingListCount);
+        }
+      });
+    }
+  }, [isAuth, headers]);
 
   return (
     <nav className="navbar navbar-light">
@@ -22,6 +35,13 @@ function Navbar() {
           {isAuth && (
             <>
               <NavItem text="New Article" icon="ion-compose" url="/editor" />
+              {readingListCount !== null && (
+                <NavItem
+                  text={`Reading list (${readingListCount})`}
+                  icon="ion-bookmark"
+                  url="/reading-list"
+                />
+              )}
               <DropdownMenu />
             </>
           )}
