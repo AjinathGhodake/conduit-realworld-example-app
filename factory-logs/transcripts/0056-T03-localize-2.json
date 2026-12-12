@@ -1,0 +1,23 @@
+{
+ "model": "openrouter/moonshotai/kimi-k2.7-code",
+ "tag": "T03-localize-2",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Implement save/remove controller logic\nSTEPS: Add saveArticle and removeSavedArticle functions. Verify authentication, enforce 50\u2011article limit, prevent duplicates, and handle 401/403 responses. Use ReadingList model for DB operations.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/controllers/articles.js\nfrontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/models/Article.js\nbackend/controllers/favorites.js\nfrontend/src/components/Navbar/Navbar.jsx\nfrontend/src/services/getArticles.js\nbackend/routes/articles.js\nfrontend/src/components/ArticlesButtons/ArticlesButtons.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  },
+  {
+   "role": "assistant",
+   "content": "We don't have file contents yet. Let's request reading? But we cannot request; we need to guess. However we can open files.We need to read the files to see existing code.Let's open backend/controllers/articles.js."
+  },
+  {
+   "role": "user",
+   "content": "Your reply was invalid: ParseError: no parseable JSON object found in the reply\nReply again with ONLY the JSON in the requested shape."
+  }
+ ],
+ "reply": "{\"files\":[\"backend/controllers/articles.js\",\"backend/controllers/favorites.js\",\"backend/routes/articles.js\"]}"
+}

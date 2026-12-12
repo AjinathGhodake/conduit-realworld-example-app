@@ -1,25 +1,21 @@
 [
   {
-    "title": "Create reading list model and migration",
+    "title": "Create ReadingList model and migration",
     "req_ids": [
-      "R2",
-      "R3",
-      "R4",
-      "R5",
       "R7",
       "R8",
       "R9",
       "R10"
     ],
     "files": [
-      "backend/models/index.js",
-      "backend/migrations/20220129141319-create-comment.js"
+      "backend/models/index.js"
     ],
     "new_files": [
-      "backend/migrations/20220427123230-create-reading-list.js"
+      "backend/models/ReadingList.js",
+      "backend/migrations/20230101000000-create-reading-list.js"
     ],
-    "test_file": "backend/migrations/20220427123230-create-reading-list.js",
-    "steps": "['Create ReadingList model in models/index.js', 'Create migration file to add reading_list table with user_id, article_id, saved_at fields', 'Add associations in ReadingList model']",
+    "test_file": "backend/tests/readingListModel.test.js",
+    "steps": "Add a Sequelize model ReadingList with userId, articleId, savedAt fields. Create a migration to generate the reading_list table with appropriate columns and constraints. Register the model in models/index.js.",
     "deps": [],
     "id": "T01",
     "status": "pending",
@@ -30,20 +26,20 @@
     "notes": []
   },
   {
-    "title": "Add reading list API endpoints",
+    "title": "Add save/remove article routes",
     "req_ids": [
       "R7",
-      "R8",
-      "R9"
+      "R8"
     ],
     "files": [
-      "backend/routes/articles.js",
-      "backend/controllers/articles.js"
+      "backend/routes/articles.js"
     ],
     "new_files": [],
-    "test_file": "backend/controllers/articles.js",
-    "steps": "['Add POST /api/articles/:slug/save endpoint in articles.js routes', 'Add DELETE /api/articles/:slug/save endpoint in articles.js routes', 'Implement saveArticle and removeArticle controller functions in articles.js']",
-    "deps": [],
+    "test_file": "backend/tests/articlesSaveRoutes.test.js",
+    "steps": "Import the new controller functions. Add POST /api/articles/:slug/save and DELETE /api/articles/:slug/save routes, applying authentication middleware.",
+    "deps": [
+      1
+    ],
     "id": "T02",
     "status": "pending",
     "attempts": 0,
@@ -53,18 +49,18 @@
     "notes": []
   },
   {
-    "title": "Add reading list controller with duplicate and limit checks",
+    "title": "Implement save/remove controller logic",
     "req_ids": [
-      "R10",
       "R7",
-      "R8"
+      "R8",
+      "R10"
     ],
     "files": [
       "backend/controllers/articles.js"
     ],
     "new_files": [],
-    "test_file": "backend/controllers/articles.js",
-    "steps": "['Implement duplicate check to prevent saving same article twice', 'Implement 50-article limit check before saving', 'Return HTTP 403 when limit exceeded or duplicate attempted']",
+    "test_file": "backend/tests/articlesSaveController.test.js",
+    "steps": "Add saveArticle and removeSavedArticle functions. Verify authentication, enforce 50‑article limit, prevent duplicates, and handle 401/403 responses. Use ReadingList model for DB operations.",
     "deps": [
       2
     ],
@@ -77,17 +73,23 @@
     "notes": []
   },
   {
-    "title": "Update navigation bar to show reading list count",
+    "title": "Add reading‑list API endpoint",
     "req_ids": [
-      "R6"
+      "R4",
+      "R5",
+      "R9"
     ],
     "files": [
-      "frontend/src/components/Navbar/Navbar.jsx"
+      "backend/routes/user.js",
+      "backend/controllers/user.js"
     ],
     "new_files": [],
-    "test_file": "frontend/src/components/Navbar/Navbar.jsx",
-    "steps": "['Fetch reading list count from /api/user/reading-list on auth change', \"Display 'Reading list (N)' in navbar for signed-in users\", 'Hide reading list count for signed-out users']",
-    "deps": [],
+    "test_file": "backend/tests/readingListEndpoint.test.js",
+    "steps": "Add GET /api/user/reading-list route with authentication. Implement getReadingList controller to return saved articles ordered by savedAt descending.",
+    "deps": [
+      1,
+      3
+    ],
     "id": "T04",
     "status": "pending",
     "attempts": 0,
@@ -97,19 +99,19 @@
     "notes": []
   },
   {
-    "title": "Add reading list API endpoint for GET /api/user/reading-list",
+    "title": "Create toggleSave service for frontend",
     "req_ids": [
-      "R9"
+      "R7",
+      "R8"
     ],
-    "files": [
-      "backend/routes/user.js",
-      "backend/controllers/user.js"
+    "files": [],
+    "new_files": [
+      "frontend/src/services/toggleSave.js"
     ],
-    "new_files": [],
-    "test_file": "backend/controllers/user.js",
-    "steps": "['Add GET /api/user/reading-list endpoint in user.js routes', 'Implement getReadingList controller function in user.js', 'Order results by saved_at descending (newest first)']",
+    "test_file": "frontend/src/services/toggleSave.test.js",
+    "steps": "Export a function that sends POST or DELETE to /api/articles/:slug/save based on current saved state. Include auth token handling.",
     "deps": [
-      2
+      4
     ],
     "id": "T05",
     "status": "pending",
@@ -120,20 +122,21 @@
     "notes": []
   },
   {
-    "title": "Add 'Save for later' button to article pages",
+    "title": "Add Save for later button to article page",
     "req_ids": [
       "R1",
       "R2",
       "R3"
     ],
     "files": [
-      "frontend/src/routes/Article/Article.jsx",
-      "frontend/src/components/ArticleMeta/ArticleMeta.jsx"
+      "frontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx"
     ],
     "new_files": [],
-    "test_file": "frontend/src/routes/Article/Article.jsx",
-    "steps": "[\"Add 'Save for later' button to article page component\", 'Implement toggleSave functionality with button label change', 'Handle both save and remove actions based on current state']",
-    "deps": [],
+    "test_file": "frontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.test.jsx",
+    "steps": "Render a button labeled 'Save for later' when article is not saved, and 'Saved' when it is. Hook click handler to toggleSave service and update label on success.",
+    "deps": [
+      5
+    ],
     "id": "T06",
     "status": "pending",
     "attempts": 0,
@@ -143,21 +146,24 @@
     "notes": []
   },
   {
-    "title": "Create reading list page",
+    "title": "Create Reading List page and route",
     "req_ids": [
       "R4",
-      "R5"
+      "R5",
+      "R6"
     ],
     "files": [
-      "frontend/src/routes/Article/Article.jsx",
       "frontend/src/App.jsx"
     ],
     "new_files": [
-      "frontend/src/routes/ReadingList/ReadingList.jsx"
+      "frontend/src/routes/ReadingList.jsx"
     ],
-    "test_file": "frontend/src/routes/ReadingList/ReadingList.jsx",
-    "steps": "['Create ReadingList route component with /reading-list path', 'Display saved articles with title, author, and save date', \"Show 'Nothing saved yet' when list is empty\"]",
-    "deps": [],
+    "test_file": "frontend/src/routes/ReadingList.test.jsx",
+    "steps": "Add a new route '/reading-list' in App.jsx pointing to ReadingList component. In ReadingList.jsx fetch the list via getUser reading‑list API and display title, author, and saved date or 'Nothing saved yet'. Sort results newest first.",
+    "deps": [
+      4,
+      6
+    ],
     "id": "T07",
     "status": "pending",
     "attempts": 0,
@@ -167,24 +173,19 @@
     "notes": []
   },
   {
-    "title": "Add reading list service functions",
+    "title": "Show reading‑list count in Navbar",
     "req_ids": [
-      "R7",
-      "R8",
-      "R9"
+      "R6"
     ],
     "files": [
-      "frontend/src/services/setArticle.js",
-      "frontend/src/services/toggleFav.js"
+      "frontend/src/components/Navbar/Navbar.jsx"
     ],
-    "new_files": [
-      "frontend/src/services/toggleSave.js",
-      "frontend/src/services/getReadingList.js"
-    ],
-    "test_file": "frontend/src/services/toggleSave.js",
-    "steps": "['Create toggleSave service function for POST/DELETE /api/articles/:slug/save', 'Create getReadingList service function for GET /api/user/reading-list', 'Handle authentication and error responses']",
+    "new_files": [],
+    "test_file": "frontend/src/components/Navbar/Navbar.test.jsx",
+    "steps": "Fetch the reading‑list count for signed‑in users (e.g., via getUser reading‑list endpoint) and display 'Reading list (N)' in the navigation bar. Hide the link for signed‑out users.",
     "deps": [
-      4
+      4,
+      7
     ],
     "id": "T08",
     "status": "pending",

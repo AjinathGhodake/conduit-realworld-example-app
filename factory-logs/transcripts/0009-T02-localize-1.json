@@ -1,5 +1,5 @@
 {
- "model": "event/qwen3-coder-next",
+ "model": "openrouter/openai/gpt-oss-120b",
  "tag": "T02-localize-1",
  "messages": [
   {
@@ -8,7 +8,7 @@
   },
   {
    "role": "user",
-   "content": "TASK: Add reading list API endpoints\nSTEPS: ['Add POST /api/articles/:slug/save endpoint in articles.js routes', 'Add DELETE /api/articles/:slug/save endpoint in articles.js routes', 'Implement saveArticle and removeArticle controller functions in articles.js']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/routes/articles.js\nbackend/controllers/articles.js\nfrontend/src/components/ArticlesPreview/ArticlesPreview.jsx\nfrontend/src/routes/HomeArticles.jsx\nbackend/routes/articles/comments.js\nfrontend/src/routes/Article/Article.jsx\nfrontend/src/routes/Profile/ProfileArticles.jsx\nfrontend/src/routes/Profile/ProfileFavArticles.jsx\nfrontend/src/services/getArticles.js\nfrontend/src/services/setArticle.js\nbackend/index.js\nbackend/controllers/comments.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+   "content": "TASK: Add save/remove article routes\nSTEPS: Import the new controller functions. Add POST /api/articles/:slug/save and DELETE /api/articles/:slug/save routes, applying authentication middleware.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/routes/articles.js\nbackend/controllers/articles.js\nfrontend/src/components/ArticlesPreview/ArticlesPreview.jsx\nbackend/routes/articles/comments.js\nfrontend/src/routes/Article/Article.jsx\nfrontend/src/routes/HomeArticles.jsx\nfrontend/src/routes/Profile/ProfileArticles.jsx\nfrontend/src/routes/Profile/ProfileFavArticles.jsx\nfrontend/src/services/getArticles.js\nfrontend/src/main.jsx\nfrontend/src/components/ArticlesButtons/ArticlesButtons.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
   }
  ],
  "reply": "{\"files\":[\"backend/routes/articles.js\",\"backend/controllers/articles.js\"]}"

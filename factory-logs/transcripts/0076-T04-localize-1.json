@@ -1,0 +1,15 @@
+{
+ "model": "openrouter-think/moonshotai/kimi-k2.7-code",
+ "tag": "T04-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Add reading\u2011list API endpoint\nSTEPS: Add GET /api/user/reading-list route with authentication. Implement getReadingList controller to return saved articles ordered by savedAt descending.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/routes/user.js\nbackend/controllers/user.js\nbackend/controllers/articles.js\nbackend/index.js\nbackend/routes/articles.js\nfrontend/src/services/getArticles.js\nfrontend/src/routes/Profile/ProfileArticles.jsx\nfrontend/src/routes/Profile/ProfileFavArticles.jsx\nfrontend/src/components/Navbar/Navbar.jsx\nbackend/routes/profiles.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"backend/routes/user.js\",\"backend/controllers/user.js\"]}"
+}

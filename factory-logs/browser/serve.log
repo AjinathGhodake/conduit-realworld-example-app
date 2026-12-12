@@ -10,9 +10,9 @@
 [Node] > backend@1.0.0 dev
 [Node] > node --watch index.js
 [Node] 
-[Node] [dotenv@17.3.1] injecting env (13) from .env -- tip: 🤖 agentic secret storage: https://dotenvx.com/as2
+[Node] [dotenv@17.3.1] injecting env (13) from .env -- tip: ⚙️  suppress all logs with { quiet: true }
 [Vite] 
-[Vite]   [32m[1mVITE[22m v7.3.5[39m  [2mready in [0m[1m120[22m[2m[0m ms[22m
+[Vite]   [32m[1mVITE[22m v7.3.5[39m  [2mready in [0m[1m133[22m[2m[0m ms[22m
 [Vite] 
 [Vite]   [32m➜[39m  [1mLocal[22m:   [36mhttp://localhost:[1m3000[22m/[39m
 [Vite] [2m  [32m➜[39m  [1mNetwork[22m[2m: use [22m[1m--host[22m[2m to expose[22m

@@ -1,0 +1,15 @@
+{
+ "model": "openrouter/qwen/qwen3-coder",
+ "tag": "T07-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Create Reading List page and route\nSTEPS: Add a new route '/reading-list' in App.jsx pointing to ReadingList component. In ReadingList.jsx fetch the list via getUser reading\u2011list API and display title, author, and saved date or 'Nothing saved yet'. Sort results newest first.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nfrontend/src/App.jsx\nbackend/controllers/articles.js\nfrontend/src/styles.css\nfrontend/src/components/CommentList/CommentList.jsx\nfrontend/src/routes/Article/Article.jsx\nfrontend/src/components/Navbar/Navbar.jsx\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nfrontend/src/components/AuthorInfo/AuthorInfo.jsx\nbackend/index.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\n  \"files\": [\n    \"frontend/src/App.jsx\",\n    \"frontend/src/components/Navbar/Navbar.jsx\"\n  ]\n}\n```"
+}

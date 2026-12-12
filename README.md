@@ -136,18 +136,18 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 <!-- proofline:feature:start -->
 ## What was added (by the factory)
 
-- **R1** On every article page, a signed-in user sees a 'Save for later' button.
-- **R2** Clicking the 'Save for later' button saves the article for the signed-in user.
-- **R3** Clicking the 'Saved' button removes the article from the user's reading list.
+- **R1** Signed-in users see a 'Save for later' button on every article page.
+- **R2** Clicking 'Save for later' saves the article for the user.
+- **R3** Clicking 'Saved' removes the article from the user's reading list.
 - **R4** A new page at /reading-list displays the user's saved articles.
-- **R5** Saved articles on /reading-list are ordered newest saved first.
+- **R5** Saved articles in the reading list are ordered newest saved first.
 - **R6** The navigation bar shows 'Reading list (N)' for signed-in users, where N is the number of saved articles.
-- **R7** POST /api/articles/:slug/save saves the article for the signed-in user.
-- **R8** DELETE /api/articles/:slug/save removes the article from the user's reading list.
+- **R7** POST /api/articles/:slug/save saves an article for the signed-in user.
+- **R8** DELETE /api/articles/:slug/save removes an article from the user's reading list.
 - **R9** GET /api/user/reading-list returns the user's saved articles.
 - **R10** A user can save at most 50 articles.
 
-Run the tests: `npm test --silent`
+Run the tests: `set -a; . backend/.env; set +a; CI=1 npx vitest run`
 
 How it was built and checked: see [FACTORY.md](FACTORY.md) and `factory-logs/`.
 <!-- proofline:feature:end -->

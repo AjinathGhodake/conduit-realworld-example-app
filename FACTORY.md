@@ -1,6 +1,6 @@
 # FACTORY.md
 
-This change was built by **Proofline**, an automated software factory, with no human-written code. Verdict **FAIL**: 0/8 tasks done, 0 new stories applied, 0 human interventions, wall time 28m 26s.
+This change was built by **Proofline**, an automated software factory, with no human-written code. Verdict **PARTIAL**: 5/8 tasks done, 0 new stories applied, 6 human interventions, wall time 32m 28s.
 
 ## How the factory works
 
@@ -19,40 +19,50 @@ A deterministic state machine owns the control flow; language models only fill c
 - The agent that writes the code is not the one that judges it: every change is accepted only by gates the model cannot talk its way past:
   syntax check, an anti-cheat guard (no deleted/skipped tests, no edits to the acceptance test while implementing), the task's acceptance test, and the full suite compared with the baseline (no new failures).
 - A test that passes on the old code is rejected as not testing anything. A test the model rewrites must still fail on the old code.
-- Baseline: 12 passed, 0 failed (`npm test --silent`).
-- Final: 12 passed, 0 failed; new failures vs baseline: 0.
+- Baseline: 12 passed, 0 failed (`set -a; . backend/.env; set +a; CI=1 npx vitest run`).
+- Final: 23 passed, 0 failed; new failures vs baseline: 0.
 - Browser: started the app and clicked through 1 page(s) at http://localhost:3000/ in headless Chromium, with screenshots in `factory-logs/browser/`: no console errors, crashes or failed requests.
 
 ## Decisions it made, and why
 
-- It asked a person to confirm its assumptions: no answer came, so it kept them on purpose.
-- Assumption (the brief did not say): The 'Save for later' button is only visible to signed-in users (not signed-out users).
-- Assumption (the brief did not say): The reading list is per-user and isolated; users cannot see others' saved articles.
-- Assumption (the brief did not say): The save timestamp is stored at the time of the POST /api/articles/:slug/save request.
-- Assumption (the brief did not say): The 51st article limit is enforced server-side; the frontend should not attempt to save beyond 50.
-- Assumption (the brief did not say): The 'Reading list (N)' count reflects only the number of saved articles, not favorites or other actions.
-- Assumption (the brief did not say): Existing functionality (e.g., favorites, comments, authentication) remains unchanged and unaffected.
-- Assumption (the brief did not say): The slug uniquely identifies an article (as per existing codebase conventions).
+- It asked a person to confirm its assumptions: the answer was "ok".
+- Assumption (the brief did not say): Human answer to the open questions: ok
+- Assumption (the brief did not say): The reading list is per-user and isolated; users cannot see each other's saved articles.
+- Assumption (the brief did not say): The 'date saved' displayed on the reading list page is the timestamp when the article was saved (i.e., when the save operation succeeded).
+- Assumption (the brief did not say): The 'Save for later' / 'Saved' button state is updated immediately after a successful save/delete operation (no optimistic UI fallback needed).
+- Assumption (the brief did not say): The /reading-list page is only accessible to signed-in users; signed-out users are redirected to sign-in or shown 401.
+- Assumption (the brief did not say): The navigation bar update for 'Reading list (N)' reflects the current count of saved articles at the time of rendering (e.g., after login or after a save/delete).
+- Assumption (the brief did not say): The slug in /api/articles/:slug/save corresponds to the article's slug used in the existing codebase (e.g., Article.slug).
+- Assumption (the brief did not say): The existing favorites functionality (e.g., /api/articles/:slug/favorite) remains unchanged and independent of the reading list feature.
 
 ## Where it got stuck, and what the human did
 
-- T01 Create reading list model and migration: blocked. failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+- T02 Add save/remove article routes: blocked. failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
 
 [1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
 
- [31m❯[39m backend/models/index.t01.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m backend/tests/articlesSaveRoutes.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32
+- T04 Add reading‑list API endpoint: blocked. failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
 
-[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 
-- T02 Add reading list API endpoints: blocked. failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.
-- T03 Add reading list controller with duplicate and limit checks: blocked. failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.
-- T04 Update navigation bar to show reading list count: blocked. task time budget used up
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/readingListEndpoint.test.js [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Faile
+- T07 Create Reading List page and route: blocked. acceptance test corrected once: The test expects the date format to match the raw ISO string, but the component formats the date using `toLocaleDateString()` which outputs "1/1/2023" instead of "2023-01-01".; failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[
 - Automatic restarts by the supervisor: 0.
-- Human interventions: 0 (each one is logged as an event in `factory-logs/events.jsonl`).
+- Human interventions: 6 (each one is logged as an event in `factory-logs/events.jsonl`).
 
 ## Cost
 
-21 model calls, 41739 input + 16369 output tokens:
-- `event/qwen3-coder-next`: 21 ok, 0 failed, 58108 tokens
+231 model calls, 373694 input + 108987 output tokens:
+- `event/qwen3-coder-next`: 5 ok, 0 failed, 13326 tokens
+- `openrouter/moonshotai/kimi-k2.7-code`: 5 ok, 38 failed, 16236 tokens
+- `openrouter/qwen/qwen3-coder`: 111 ok, 3 failed, 330524 tokens
+- `openrouter/openai/gpt-oss-120b`: 35 ok, 8 failed, 120569 tokens
+- `openrouter-think/moonshotai/kimi-k2.7-code`: 11 ok, 15 failed, 2026 tokens
 
 ## Trail
 

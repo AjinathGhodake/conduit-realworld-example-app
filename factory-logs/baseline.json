@@ -5,10 +5,10 @@
   "skipped": 0,
   "code": 0,
   "parsed": true,
-  "duration": 0.8,
-  "cmd": "npm test --silent",
+  "duration": 0.9,
+  "cmd": "set -a; . backend/.env; set +a; CI=1 npx vitest run",
   "timed_out": false,
   "failing": [],
   "flaky": [],
-  "output_tail": "\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv4.0.18 \u001b[39m\u001b[90m/Users/aj/workspace/rehearsal-conduit\u001b[39m\n\n \u001b[32m✓\u001b[39m backend/helper/helpers.test.js \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m frontend/src/helpers/errorHandler.test.js \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m frontend/src/helpers/dateFormatter.test.js \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:26:02\n\u001b[2m   Duration \u001b[22m 447ms\u001b[2m (transform 43ms, setup 203ms, import 25ms, tests 15ms, environment 825ms)\u001b[22m\n\n"
+  "output_tail": "\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv4.0.18 \u001b[39m\u001b[90m/Users/aj/workspace/rehearsal-conduit\u001b[39m\n\n \u001b[32m✓\u001b[39m backend/helper/helpers.test.js \u001b[2m(\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m frontend/src/helpers/errorHandler.test.js \u001b[2m(\u001b[22m\u001b[2m5 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m✓\u001b[39m frontend/src/helpers/dateFormatter.test.js \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[32m 12\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m3 passed\u001b[39m\u001b[22m\u001b[90m (3)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (12)\u001b[39m\n\u001b[2m   Start at \u001b[22m 14:57:00\n\u001b[2m   Duration \u001b[22m 463ms\u001b[2m (transform 46ms, setup 189ms, import 28ms, tests 16ms, environment 857ms)\u001b[22m\n\n"
 }

@@ -1,0 +1,15 @@
+{
+ "model": "openrouter/qwen/qwen3-coder",
+ "tag": "T01-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Create ReadingList model and migration\nSTEPS: Add a Sequelize model ReadingList with userId, articleId, savedAt fields. Create a migration to generate the reading_list table with appropriate columns and constraints. Register the model in models/index.js.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/models/index.js\nbackend/models/Article.js\nbackend/models/User.js\nbackend/controllers/articles.js\nbackend/models/Comment.js\nbackend/seeders/20220427123222-create-articles.js\nbackend/models/Tag.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/migrations/20220129140956-create-user.js\nbackend/controllers/comments.js\nbackend/migrations/20220129140808-create-article.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\n  \"files\": [\n    \"backend/models/index.js\",\n    \"backend/models/User.js\",\n    \"backend/models/Article.js\",\n    \"backend/migrations/20220129140956-create-user.js\"\n  ]\n}"
+}

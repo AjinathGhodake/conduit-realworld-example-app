@@ -1,0 +1,15 @@
+{
+ "model": "openrouter/openai/gpt-oss-120b",
+ "tag": "T06-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Add Save for later button to article page\nSTEPS: Render a button labeled 'Save for later' when article is not saved, and 'Saved' when it is. Hook click handler to toggleSave service and update label on success.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nfrontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\nfrontend/src/styles.css\nfrontend/src/services/toggleSave.js\nfrontend/src/components/ArticlesButtons/ArticlesButtons.jsx\nfrontend/src/services/getArticles.js\nfrontend/src/components/ArticlesPagination/ArticlesPagination.jsx\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nfrontend/src/components/FavButton/FavButton.jsx\nfrontend/src/components/FollowButton/FollowButton.jsx\nfrontend/src/routes/Article/Article.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "We cannot actually open files, but we can infer. The task: \"Add Save for later button to article page\". Likely need to modify Article.jsx and maybe ArticlesButtons.jsx. Also need toggleSave.js service. So three files.\n\nThus answer JSON with those three paths.{\"files\":[\"frontend/src/routes/Article/Article.jsx\",\"frontend/src/components/ArticlesButtons/ArticlesButtons.jsx\",\"frontend"
+}

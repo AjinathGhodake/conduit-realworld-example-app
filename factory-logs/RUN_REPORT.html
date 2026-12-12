@@ -11,99 +11,398 @@ th{color:#9aa3b2;font-weight:600} code{background:#1d212b;padding:1px 4px;border
 .muted{color:#9aa3b2} pre{background:#171a21;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:12px}
 .cr{background:#171a21;border:1px solid #3b3f4a;border-left:4px solid #60a5fa;border-radius:8px;padding:12px;margin:10px 0}
 </style><main>
-<h1>Proofline run report</h1><div class=muted> · started 2:25:54 PM · start <code>dd085797ad</code> → final <code>dd085797ad</code></div>
-<div class=bar><div class=tile><b class='FAIL'>FAIL</b><span>verdict</span></div><div class=tile><b>0/8</b><span>tasks done</span></div><div class=tile><b>0/0</b><span>change requests applied</span></div><div class=tile><b>12 → 12</b><span>tests passing (before → after)</span></div><div class=tile><b>0</b><span>new failures vs baseline</span></div><div class=tile><b>0</b><span>human interventions</span></div><div class=tile><b>28m 26s</b><span>wall time</span></div></div>
-<h2>Tests</h2><table><tr><th></th><th>passed</th><th>failed</th><th>errors</th><th>command</th></tr><tr><td>Baseline (before)</td><td>12</td><td>0</td><td>0</td><td><code>npm test --silent</code></td></tr><tr><td>Final (after)</td><td>12</td><td>0</td><td>0</td><td><code>npm test --silent</code></td></tr></table>
+<h1>Proofline run report</h1><div class=muted> · started 2:56:52 PM · start <code>30a07dd317</code> → final <code>d6b332bda9</code></div>
+<div class=bar><div class=tile><b class='PARTIAL'>PARTIAL</b><span>verdict</span></div><div class=tile><b>5/8</b><span>tasks done</span></div><div class=tile><b>0/0</b><span>change requests applied</span></div><div class=tile><b>12 → 23</b><span>tests passing (before → after)</span></div><div class=tile><b>0</b><span>new failures vs baseline</span></div><div class=tile><b>6</b><span>human interventions</span></div><div class=tile><b>32m 28s</b><span>wall time</span></div></div>
+<h2>Tests</h2><table><tr><th></th><th>passed</th><th>failed</th><th>errors</th><th>command</th></tr><tr><td>Baseline (before)</td><td>12</td><td>0</td><td>0</td><td><code>set -a; . backend/.env; set +a; CI=1 npx vitest run</code></td></tr><tr><td>Final (after)</td><td>23</td><td>0</td><td>0</td><td><code>set -a; . backend/.env; set +a; CI=1 npx vitest run</code></td></tr></table>
 <h2>Traceability: requirement → task → commit → test</h2><table><tr><th>Req</th><th>Task</th><th>Status</th><th>Attempts</th><th>Commit</th><th>Acceptance test</th><th>Result</th></tr>
-<tr><td>R2,R3,R4,R5,R7,R8,R9,R10</td><td>T01 Create reading list model and migration</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/models/index.t01.test.js</td><td></td></tr>
-<tr><td>R7,R8,R9</td><td>T02 Add reading list API endpoints</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/controllers/articles_t02.js</td><td></td></tr>
-<tr><td>R10,R7,R8</td><td>T03 Add reading list controller with duplicate and limit checks</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/controllers/articles_t03.js</td><td></td></tr>
-<tr><td>R6</td><td>T04 Update navigation bar to show reading list count</td><td>⛔ blocked</td><td>1</td><td><code></code></td><td>frontend/src/components/Navbar/Navbar_t04.jsx</td><td></td></tr>
-<tr><td>R9</td><td>T05 Add reading list API endpoint for GET /api/user/reading-list</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
-<tr><td>R1,R2,R3</td><td>T06 Add &#x27;Save for later&#x27; button to article pages</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
-<tr><td>R4,R5</td><td>T07 Create reading list page</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
-<tr><td>R7,R8,R9</td><td>T08 Add reading list service functions</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R7,R8,R9,R10</td><td>T01 Create ReadingList model and migration</td><td>✅ passed</td><td>1</td><td><code>738018d9</code></td><td>backend/tests/readingListModel.test.js</td><td>23 passed, 0 failed, 0 errors</td></tr>
+<tr><td>R7,R8</td><td>T02 Add save/remove article routes</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/tests/articlesSaveRoutes.test.js</td><td></td></tr>
+<tr><td>R7,R8,R10</td><td>T03 Implement save/remove controller logic</td><td>✅ passed</td><td>1</td><td><code>d6b332bd</code></td><td>backend/tests/articlesSaveController.test.js</td><td>23 passed, 0 failed, 0 errors</td></tr>
+<tr><td>R4,R5,R9</td><td>T04 Add reading‑list API endpoint</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/tests/readingListEndpoint.test.js</td><td></td></tr>
+<tr><td>R7,R8</td><td>T05 Create toggleSave service for frontend</td><td>✅ passed</td><td>1</td><td><code>d69d3b28</code></td><td>frontend/src/services/toggleSave.test.js</td><td>16 passed, 0 failed, 0 errors</td></tr>
+<tr><td>R1,R2,R3</td><td>T06 Add Save for later button to article page</td><td>✅ passed</td><td>3</td><td><code>5e4244b8</code></td><td>frontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.test.jsx</td><td>19 passed, 0 failed, 0 errors</td></tr>
+<tr><td>R4,R5,R6</td><td>T07 Create Reading List page and route</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>frontend/src/routes/ReadingList.test.jsx</td><td></td></tr>
+<tr><td>R6</td><td>T08 Show reading‑list count in Navbar</td><td>✅ passed</td><td>1</td><td><code>f2f601bd</code></td><td>frontend/src/components/Navbar/Navbar.test.jsx</td><td>21 passed, 0 failed, 0 errors</td></tr>
 </table>
 <h2>Requirements (v1)</h2><table><tr><th>ID</th><th>Requirement</th><th>Acceptance</th></tr>
-<tr><td>R1</td><td>On every article page, a signed-in user sees a &#x27;Save for later&#x27; button.</td><td>WHEN a signed-in user visits any article page THEN they see a button labeled &#x27;Save for later&#x27;.</td></tr>
-<tr><td>R2</td><td>Clicking the &#x27;Save for later&#x27; button saves the article for the signed-in user.</td><td>WHEN a signed-in user clicks the &#x27;Save for later&#x27; button on an article page THEN the article is saved to their reading list.<br>WHEN the article is successfully saved THEN the button label changes to &#x27;Saved&#x27;.</td></tr>
-<tr><td>R3</td><td>Clicking the &#x27;Saved&#x27; button removes the article from the user&#x27;s reading list.</td><td>WHEN a signed-in user clicks the &#x27;Saved&#x27; button on an article page THEN the article is removed from their reading list.<br>WHEN the article is successfully removed THEN the button label reverts to &#x27;Save for later&#x27;.</td></tr>
-<tr><td>R4</td><td>A new page at /reading-list displays the user&#x27;s saved articles.</td><td>WHEN a signed-in user navigates to /reading-list THEN they see a list of their saved articles.<br>WHEN the list contains articles THEN each article displays its title, author, and the date it was saved.<br>WHEN the list is empty THEN the page displays the text &#x27;Nothing saved yet&#x27;.</td></tr>
-<tr><td>R5</td><td>Saved articles on /reading-list are ordered newest saved first.</td><td>WHEN a signed-in user views /reading-list THEN articles appear in descending order of their save timestamp.</td></tr>
-<tr><td>R6</td><td>The navigation bar shows &#x27;Reading list (N)&#x27; for signed-in users, where N is the number of saved articles.</td><td>WHEN a signed-in user is on any page with the navigation bar visible THEN the navigation bar displays &#x27;Reading list (N)&#x27; where N equals the count of their saved articles.<br>WHEN a signed-out user is on any page with the navigation bar visible THEN the navigation bar does not display &#x27;Reading list (N)&#x27;.</td></tr>
-<tr><td>R7</td><td>POST /api/articles/:slug/save saves the article for the signed-in user.</td><td>WHEN a signed-in user sends a POST request to /api/articles/:slug/save THEN the article with the given slug is saved to their reading list.<br>WHEN a signed-out user sends a POST request to /api/articles/:slug/save THEN the server returns HTTP 401.<br>WHEN the same article is saved twice by the same user THEN only one record exists in the reading list (no duplicates).</td></tr>
-<tr><td>R8</td><td>DELETE /api/articles/:slug/save removes the article from the user&#x27;s reading list.</td><td>WHEN a signed-in user sends a DELETE request to /api/articles/:slug/save THEN the article with the given slug is removed from their reading list.<br>WHEN a signed-out user sends a DELETE request to /api/articles/:slug/save THEN the server returns HTTP 401.</td></tr>
-<tr><td>R9</td><td>GET /api/user/reading-list returns the user&#x27;s saved articles.</td><td>WHEN a signed-in user sends a GET request to /api/user/reading-list THEN the server returns their saved articles, newest saved first.<br>WHEN a signed-out user sends a GET request to /api/user/reading-list THEN the server returns HTTP 401.</td></tr>
-<tr><td>R10</td><td>A user can save at most 50 articles.</td><td>WHEN a signed-in user attempts to save a 51st article THEN the server rejects the request and returns HTTP 403.<br>WHEN a signed-in user has exactly 50 saved articles and tries to save another THEN the server returns HTTP 403 and the reading list remains unchanged.</td></tr>
+<tr><td>R1</td><td>Signed-in users see a &#x27;Save for later&#x27; button on every article page.</td><td>WHEN a signed-in user visits any article page THEN they see a button labeled &#x27;Save for later&#x27;.</td></tr>
+<tr><td>R2</td><td>Clicking &#x27;Save for later&#x27; saves the article for the user.</td><td>WHEN a signed-in user clicks the &#x27;Save for later&#x27; button on an article page THEN the article is saved to their reading list.<br>WHEN the article is successfully saved THEN the button label changes to &#x27;Saved&#x27;.</td></tr>
+<tr><td>R3</td><td>Clicking &#x27;Saved&#x27; removes the article from the user&#x27;s reading list.</td><td>WHEN a signed-in user clicks the &#x27;Saved&#x27; button on an article page THEN the article is removed from their reading list.<br>WHEN the article is successfully removed THEN the button label reverts to &#x27;Save for later&#x27;.</td></tr>
+<tr><td>R4</td><td>A new page at /reading-list displays the user&#x27;s saved articles.</td><td>WHEN a signed-in user navigates to /reading-list THEN they see a list of their saved articles.<br>WHEN the list contains articles THEN each article displays title, author, and date saved.<br>WHEN the list is empty THEN the page displays &#x27;Nothing saved yet&#x27;.</td></tr>
+<tr><td>R5</td><td>Saved articles in the reading list are ordered newest saved first.</td><td>WHEN a signed-in user views their reading list THEN articles appear in descending order of save timestamp (newest first).</td></tr>
+<tr><td>R6</td><td>The navigation bar shows &#x27;Reading list (N)&#x27; for signed-in users, where N is the number of saved articles.</td><td>WHEN a signed-in user is on any page with the navigation bar visible THEN the navigation bar displays &#x27;Reading list (N)&#x27; where N equals the count of their saved articles.<br>WHEN a signed-out user is on any page with the navigation bar visible THEN the navigation bar does not display &#x27;Reading list (N)&#x27; (i.e., the reading list link is absent or not updated).</td></tr>
+<tr><td>R7</td><td>POST /api/articles/:slug/save saves an article for the signed-in user.</td><td>WHEN a signed-in user sends a POST request to /api/articles/:slug/save THEN the article is saved to their reading list.<br>WHEN a signed-out user sends a POST request to /api/articles/:slug/save THEN the server returns HTTP 401.<br>WHEN the same article is saved twice by the same user THEN only one record exists (no duplicate).</td></tr>
+<tr><td>R8</td><td>DELETE /api/articles/:slug/save removes an article from the user&#x27;s reading list.</td><td>WHEN a signed-in user sends a DELETE request to /api/articles/:slug/save THEN the article is removed from their reading list.<br>WHEN a signed-out user sends a DELETE request to /api/articles/:slug/save THEN the server returns HTTP 401.</td></tr>
+<tr><td>R9</td><td>GET /api/user/reading-list returns the user&#x27;s saved articles.</td><td>WHEN a signed-in user sends a GET request to /api/user/reading-list THEN the server returns their saved articles in descending order of save timestamp.<br>WHEN a signed-out user sends a GET request to /api/user/reading-list THEN the server returns HTTP 401.</td></tr>
+<tr><td>R10</td><td>A user can save at most 50 articles.</td><td>WHEN a signed-in user attempts to save a 51st article THEN the server rejects the request and returns HTTP 403.<br>WHEN a signed-in user has exactly 50 saved articles and tries to save another article THEN the server returns HTTP 403 and does not save the article.</td></tr>
 </table>
 <h2>Self-corrections</h2><table><tr><th>Time</th><th>Task</th><th>Attempt</th><th>Why it failed (fed back to the model)</th></tr>
-<tr><td>2:37:09 PM</td><td>T01</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:37:22 PM</td><td>T01</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:38:01 PM</td><td>T01</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:39:43 PM</td><td>T02</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:40:50 PM</td><td>T02</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:46:53 PM</td><td>T03</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:49:13 PM</td><td>T03</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
-<tr><td>2:54:14 PM</td><td>T04</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;backend/controllers/user.js: SEARCH block did not match the file (first line: &#x27;const { User } = require(\&quot;../models\&quot;);&#x27;). Copy the lines exactly, or rewrite the whole file with a FILE: block&quot;, &quot;bac</span></td></tr>
+<tr><td>3:03:52 PM</td><td>T01</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:03:54 PM</td><td>T01</td><td>2</td><td>no edit blocks <span class=muted></span></td></tr>
+<tr><td>3:03:56 PM</td><td>T01</td><td>3</td><td>edits did not apply <span class=muted>[&quot;package.json: SEARCH block did not match the file (first line: &#x27;\&quot;type\&quot;: \&quot;module\&quot;,&#x27;). Copy the lines exactly, or rewrite the whole file with a FILE: block&quot;]</span></td></tr>
+<tr><td>3:04:02 PM</td><td>T02</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;backend/routes/articles.js: Node.js v24.22.1&quot;]</span></td></tr>
+<tr><td>3:04:05 PM</td><td>T02</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:04:42 PM</td><td>T02</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:05:23 PM</td><td>T03</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:06:25 PM</td><td>T03</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:06:54 PM</td><td>T03</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:09:00 PM</td><td>T04</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;backend/controllers/readingList.js: Node.js v24.22.1&quot;]</span></td></tr>
+<tr><td>3:09:15 PM</td><td>T04</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:09:26 PM</td><td>T04</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:10:42 PM</td><td>T06</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;diff too large (1391 lines &gt; 800); keep the change focused&quot;, &quot;factory-logs/RUN_REPORT.html: factory-logs/ is the factory&#x27;s evidence folder&quot;, &quot;factory-logs/RUN_REPORT.md: factory-logs/ is the factory</span></td></tr>
+<tr><td>3:11:11 PM</td><td>T06</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:01 PM</td><td>T07</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;diff too large (1551 lines &gt; 800); keep the change focused&quot;, &quot;factory-logs/RUN_REPORT.html: factory-logs/ is the factory&#x27;s evidence folder&quot;, &quot;factory-logs/RUN_REPORT.md: factory-logs/ is the factory</span></td></tr>
+<tr><td>3:13:11 PM</td><td>T07</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:25 PM</td><td>T07</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:43 PM</td><td>T01</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;diff too large (1824 lines &gt; 800); keep the change focused&quot;, &quot;factory-logs/RUN_REPORT.html: factory-logs/ is the factory&#x27;s evidence folder&quot;, &quot;factory-logs/RUN_REPORT.md: factory-logs/ is the factory</span></td></tr>
+<tr><td>3:13:45 PM</td><td>T01</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:49 PM</td><td>T01</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:52 PM</td><td>T02</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:13:55 PM</td><td>T02</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:14:35 PM</td><td>T02</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:16:44 PM</td><td>T01</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:16:51 PM</td><td>T01</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:16:57 PM</td><td>T01</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:17:18 PM</td><td>T02</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:17:33 PM</td><td>T02</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:17:45 PM</td><td>T02</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:13 PM</td><td>T03</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:17 PM</td><td>T03</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:25 PM</td><td>T03</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:35 PM</td><td>T04</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:40 PM</td><td>T04</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:18:44 PM</td><td>T04</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:19:13 PM</td><td>T07</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:19:18 PM</td><td>T07</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:19:23 PM</td><td>T07</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>3:20:14 PM</td><td>T02</td><td>1</td><td>gate: syntax/guard <span class=muted>[&quot;backend/controllers/articlesSave.js: Node.js v24.22.1&quot;]</span></td></tr>
+<tr><td>3:20:19 PM</td><td>T02</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
 </table>
-<h2>Models and usage</h2><p>21 calls · 21 ok · 0 failed/retried · 2 cache hits · 41,739 prompt + 16,369 completion tokens</p><table><tr><th>Model</th><th>ok</th><th>failed</th><th>tokens</th><th>avg latency</th></tr>
-<tr><td><code>event/qwen3-coder-next</code></td><td>21</td><td>0</td><td>58,108</td><td>65.9s</td></tr>
+<h2>Models and usage</h2><p>231 calls · 167 ok · 64 failed/retried · 28 cache hits · 373,694 prompt + 108,987 completion tokens</p><table><tr><th>Model</th><th>ok</th><th>failed</th><th>tokens</th><th>avg latency</th></tr>
+<tr><td><code>event/qwen3-coder-next</code></td><td>5</td><td>0</td><td>13,326</td><td>25.0s</td></tr>
+<tr><td><code>openrouter/moonshotai/kimi-k2.7-code</code></td><td>5</td><td>38</td><td>16,236</td><td>85.3s</td></tr>
+<tr><td><code>openrouter/qwen/qwen3-coder</code></td><td>111</td><td>3</td><td>330,524</td><td>4.0s</td></tr>
+<tr><td><code>openrouter/openai/gpt-oss-120b</code></td><td>35</td><td>8</td><td>120,569</td><td>1.5s</td></tr>
+<tr><td><code>openrouter-think/moonshotai/kimi-k2.7-code</code></td><td>11</td><td>15</td><td>2,026</td><td>6.0s</td></tr>
 </table>
 <h2>Timeline</h2><table>
-<tr><td class=muted>2:25:54 PM</td><td><code>run.start</code></td><td>start_sha=dd085797adf4a15275745d327d88262aa347dc23, branch=main, hard_stop=3:00:00 PM, config_hash=5ce8bb3695584178f178ba296d54da8991720e81fc9afc6bbbbb08db048174f0, pid=26881, stdin_is_tty=False, repo_dirty_at_start=Fals</td></tr>
-<tr><td class=muted>2:25:56 PM</td><td><code>run.probe</code></td><td>model=event/qwen3-coder-next, json_ok=True, latency_s=2.3</td></tr>
-<tr><td class=muted>2:25:56 PM</td><td><code>phase.baseline</code></td><td></td></tr>
-<tr><td class=muted>2:26:03 PM</td><td><code>phase.spec</code></td><td></td></tr>
-<tr><td class=muted>2:34:26 PM</td><td><code>phase.plan</code></td><td></td></tr>
-<tr><td class=muted>2:36:23 PM</td><td><code>phase.tasks</code></td><td>pending=8</td></tr>
-<tr><td class=muted>2:36:23 PM</td><td><code>task.start</code></td><td>task=T01, title=Create reading list model and migration</td></tr>
-<tr><td class=muted>2:36:46 PM</td><td><code>task.test_written</code></td><td>task=T01, result=exit 1, green=False</td></tr>
-<tr><td class=muted>2:37:09 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:37:22 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:38:01 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:38:01 PM</td><td><code>task.blocked</code></td><td>task=T01, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+<tr><td class=muted>3:06:54 PM</td><td><code>task.blocked</code></td><td>task=T03, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
 
 [1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
 
- [31m❯[39m backend/models/</td></tr>
-<tr><td class=muted>2:38:01 PM</td><td><code>task.start</code></td><td>task=T02, title=Add reading list API endpoints</td></tr>
-<tr><td class=muted>2:38:39 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
-<tr><td class=muted>2:39:43 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:40:50 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:40:50 PM</td><td><code>task.loop_guard</code></td><td>task=T02, attempt=3</td></tr>
-<tr><td class=muted>2:40:50 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach., commit=, seconds=169.4</td></tr>
-<tr><td class=muted>2:40:50 PM</td><td><code>task.start</code></td><td>task=T03, title=Add reading list controller with duplicate and limit checks</td></tr>
-<tr><td class=muted>2:41:24 PM</td><td><code>task.test_written</code></td><td>task=T03, result=exit 1, green=False</td></tr>
-<tr><td class=muted>2:46:53 PM</td><td><code>task.attempt_failed</code></td><td>task=T03, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:49:13 PM</td><td><code>task.attempt_failed</code></td><td>task=T03, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
-<tr><td class=muted>2:49:13 PM</td><td><code>task.loop_guard</code></td><td>task=T03, attempt=3</td></tr>
-<tr><td class=muted>2:49:13 PM</td><td><code>task.blocked</code></td><td>task=T03, note=failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach., commit=, seconds=502.6</td></tr>
-<tr><td class=muted>2:49:13 PM</td><td><code>task.start</code></td><td>task=T04, title=Update navigation bar to show reading list count</td></tr>
-<tr><td class=muted>2:50:03 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
-<tr><td class=muted>2:54:14 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=gate: syntax/guard</td></tr>
-<tr><td class=muted>2:54:15 PM</td><td><code>task.blocked</code></td><td>task=T04, note=task time budget used up, commit=, seconds=301.6</td></tr>
-<tr><td class=muted>2:54:15 PM</td><td><code>phase.stop_new_tasks</code></td><td>at=2:54:15 PM</td></tr>
-<tr><td class=muted>2:54:15 PM</td><td><code>phase.final</code></td><td></td></tr>
-<tr><td class=muted>2:54:16 PM</td><td><code>final.gate</code></td><td>result=12 passed, 0 failed, 0 errors, regressions=0, sha=dd085797adf4a15275745d327d88262aa347dc23</td></tr>
-<tr><td class=muted>2:54:20 PM</td><td><code>run.finished</code></td><td>tasks_done=0, tasks=8, crs_applied=0</td></tr>
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:06:54 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:07:41 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:08:22 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:09:00 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:09:15 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:09:26 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:09:26 PM</td><td><code>task.blocked</code></td><td>task=T04, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:09:26 PM</td><td><code>task.start</code></td><td>task=T05, title=Create toggleSave service for frontend</td></tr>
+<tr><td class=muted>3:09:43 PM</td><td><code>task.test_written</code></td><td>task=T05, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:09:50 PM</td><td><code>task.passed</code></td><td>task=T05, note=attempt 1, commit=d69d3b286ed20437116521ffb4187c568732a9ca, seconds=24.2</td></tr>
+<tr><td class=muted>3:09:50 PM</td><td><code>checkpoint.green</code></td><td>tag=proofline/cp-1, sha=d69d3b286ed20437116521ffb4187c568732a9ca</td></tr>
+<tr><td class=muted>3:09:54 PM</td><td><code>checkpoint.push</code></td><td>ok=True, error=</td></tr>
+<tr><td class=muted>3:09:54 PM</td><td><code>task.start</code></td><td>task=T06, title=Add Save for later button to article page</td></tr>
+<tr><td class=muted>3:10:38 PM</td><td><code>task.test_written</code></td><td>task=T06, result=0 passed, 3 failed, 0 errors, green=False</td></tr>
+<tr><td class=muted>3:10:42 PM</td><td><code>task.attempt_failed</code></td><td>task=T06, attempt=1, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:11:11 PM</td><td><code>task.attempt_failed</code></td><td>task=T06, attempt=2, reason=acceptance test red, result=0 passed, 3 failed, 0 errors</td></tr>
+<tr><td class=muted>3:11:19 PM</td><td><code>task.passed</code></td><td>task=T06, note=attempt 3, commit=5e4244b8fffdbdf3b53a2439c609b911a13236d1, seconds=85.4</td></tr>
+<tr><td class=muted>3:11:19 PM</td><td><code>checkpoint.green</code></td><td>tag=proofline/cp-2, sha=5e4244b8fffdbdf3b53a2439c609b911a13236d1</td></tr>
+<tr><td class=muted>3:11:23 PM</td><td><code>checkpoint.push</code></td><td>ok=True, error=</td></tr>
+<tr><td class=muted>3:11:23 PM</td><td><code>task.start</code></td><td>task=T07, title=Create Reading List page and route</td></tr>
+<tr><td class=muted>3:12:14 PM</td><td><code>task.test_written</code></td><td>task=T07, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:13:01 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=1, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:13:11 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=2, reason=acceptance test red, result=1 passed, 1 failed, 0 errors</td></tr>
+<tr><td class=muted>3:13:20 PM</td><td><code>task.test_revised</code></td><td>task=T07, reason=The test expects the date format to match the raw ISO string, but the component formats the date using `toLocaleDateString()` which outputs &quot;1/1/2023&quot; instead of &quot;2023-01-01&quot;., cases=2, on_base=exit 1</td></tr>
+<tr><td class=muted>3:13:25 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=3, reason=acceptance test red, result=1 passed, 1 failed, 0 errors</td></tr>
+<tr><td class=muted>3:13:25 PM</td><td><code>task.blocked</code></td><td>task=T07, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m frontend/src/ro</td></tr>
+<tr><td class=muted>3:13:25 PM</td><td><code>task.start</code></td><td>task=T08, title=Show reading‑list count in Navbar</td></tr>
+<tr><td class=muted>3:13:28 PM</td><td><code>task.test_written</code></td><td>task=T08, result=1 passed, 1 failed, 0 errors, green=False</td></tr>
+<tr><td class=muted>3:13:32 PM</td><td><code>task.passed</code></td><td>task=T08, note=attempt 1, commit=f2f601bd711a3e0ae9787ccede21b02f1d019793, seconds=6.9</td></tr>
+<tr><td class=muted>3:13:32 PM</td><td><code>checkpoint.green</code></td><td>tag=proofline/cp-3, sha=f2f601bd711a3e0ae9787ccede21b02f1d019793</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>checkpoint.push</code></td><td>ok=True, error=</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.retry</code></td><td>task=T01, retry=1, why=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED:
+package.json: SEARCH block did not match the file (first line: &#x27;&quot;type&quot;: &quot;module&quot;,&#x27;). Copy the lines exactly, or rewrite the whole file </td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.retry</code></td><td>task=T02, retry=1, why=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.retry</code></td><td>task=T03, retry=1, why=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.retry</code></td><td>task=T04, retry=1, why=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.retry</code></td><td>task=T07, retry=1, why=acceptance test corrected once: The test expects the date format to match the raw ISO string, but the component formats the date using `toLocaleDateString()` which outputs &quot;1/1/2023&quot; instead of &quot;20</td></tr>
+<tr><td class=muted>3:13:36 PM</td><td><code>task.start</code></td><td>task=T01, title=Create ReadingList model and migration</td></tr>
+<tr><td class=muted>3:13:41 PM</td><td><code>task.test_written</code></td><td>task=T01, result=0 passed, 2 failed, 0 errors, green=False</td></tr>
+<tr><td class=muted>3:13:43 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=1, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:13:45 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=2, reason=acceptance test red, result=1 passed, 1 failed, 0 errors</td></tr>
+<tr><td class=muted>3:13:47 PM</td><td><code>task.test_kept</code></td><td>task=T01, verdict=test is correct</td></tr>
+<tr><td class=muted>3:13:49 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=3, reason=acceptance test red, result=1 passed, 1 failed, 0 errors</td></tr>
+<tr><td class=muted>3:13:49 PM</td><td><code>task.blocked</code></td><td>task=T01, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:13:49 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:13:51 PM</td><td><code>task.test_written</code></td><td>task=T02, result=0 passed, 1 failed, 0 errors, green=False</td></tr>
+<tr><td class=muted>3:13:52 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:13:55 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=0 passed, 1 failed, 0 errors</td></tr>
+<tr><td class=muted>3:14:35 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:14:35 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:14:35 PM</td><td><code>task.start</code></td><td>task=T03, title=Implement save/remove controller logic</td></tr>
+<tr><td class=muted>3:15:34 PM</td><td><code>task.test_written</code></td><td>task=T03, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:16:17 PM</td><td><code>run.resume</code></td><td>phase=tasks, restarts=1</td></tr>
+<tr><td class=muted>3:16:17 PM</td><td><code>phase.tasks</code></td><td>pending=4</td></tr>
+<tr><td class=muted>3:16:17 PM</td><td><code>task.resumed</code></td><td>task=T03</td></tr>
+<tr><td class=muted>3:16:17 PM</td><td><code>task.start</code></td><td>task=T01, title=Create ReadingList model and migration</td></tr>
+<tr><td class=muted>3:16:33 PM</td><td><code>task.test_bad_import</code></td><td>task=T01</td></tr>
+<tr><td class=muted>3:16:37 PM</td><td><code>task.test_written</code></td><td>task=T01, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:16:44 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:16:51 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:16:57 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:16:57 PM</td><td><code>task.blocked</code></td><td>task=T01, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:16:57 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:17:05 PM</td><td><code>task.test_did_not_load</code></td><td>task=T02</td></tr>
+<tr><td class=muted>3:17:11 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:17:18 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:17:33 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:17:45 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:17:45 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:17:45 PM</td><td><code>task.start</code></td><td>task=T03, title=Implement save/remove controller logic</td></tr>
+<tr><td class=muted>3:18:02 PM</td><td><code>task.test_did_not_load</code></td><td>task=T03</td></tr>
+<tr><td class=muted>3:18:07 PM</td><td><code>task.test_written</code></td><td>task=T03, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:18:13 PM</td><td><code>task.attempt_failed</code></td><td>task=T03, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:17 PM</td><td><code>task.attempt_failed</code></td><td>task=T03, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:25 PM</td><td><code>task.attempt_failed</code></td><td>task=T03, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:25 PM</td><td><code>task.blocked</code></td><td>task=T03, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:18:25 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:18:29 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:18:29 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:18:35 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:40 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:44 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:18:44 PM</td><td><code>task.blocked</code></td><td>task=T04, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:18:44 PM</td><td><code>task.start</code></td><td>task=T07, title=Create Reading List page and route</td></tr>
+<tr><td class=muted>3:19:04 PM</td><td><code>task.test_did_not_load</code></td><td>task=T07</td></tr>
+<tr><td class=muted>3:19:09 PM</td><td><code>task.test_written</code></td><td>task=T07, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:19:13 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:19:18 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:19:23 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:19:23 PM</td><td><code>task.blocked</code></td><td>task=T07, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m frontend/src/ro</td></tr>
+<tr><td class=muted>3:19:23 PM</td><td><code>cr.waiting</code></td><td>until=3:29:13 PM</td></tr>
+<tr><td class=muted>3:19:40 PM</td><td><code>run.resume</code></td><td>phase=tasks, restarts=1</td></tr>
+<tr><td class=muted>3:19:40 PM</td><td><code>phase.tasks</code></td><td>pending=5</td></tr>
+<tr><td class=muted>3:19:40 PM</td><td><code>task.start</code></td><td>task=T01, title=Create ReadingList model and migration</td></tr>
+<tr><td class=muted>3:19:51 PM</td><td><code>task.test_bad_import</code></td><td>task=T01</td></tr>
+<tr><td class=muted>3:19:55 PM</td><td><code>task.test_written</code></td><td>task=T01, result=0 passed, 2 failed, 0 errors, green=False</td></tr>
+<tr><td class=muted>3:20:00 PM</td><td><code>task.passed</code></td><td>task=T01, note=attempt 1, commit=738018d9c818dcbe6d946bba87101af392152fb8, seconds=20.4</td></tr>
+<tr><td class=muted>3:20:00 PM</td><td><code>checkpoint.green</code></td><td>tag=proofline/cp-4, sha=738018d9c818dcbe6d946bba87101af392152fb8</td></tr>
+<tr><td class=muted>3:20:04 PM</td><td><code>checkpoint.push</code></td><td>ok=True, error=</td></tr>
+<tr><td class=muted>3:20:04 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:20:07 PM</td><td><code>task.test_bad_import</code></td><td>task=T02</td></tr>
+<tr><td class=muted>3:20:11 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:20:14 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:20:19 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:20:28 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:20:28 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:20:28 PM</td><td><code>task.start</code></td><td>task=T03, title=Implement save/remove controller logic</td></tr>
+<tr><td class=muted>3:20:46 PM</td><td><code>task.test_written</code></td><td>task=T03, result=3 passed, 0 failed, 0 errors, green=True</td></tr>
+<tr><td class=muted>3:20:53 PM</td><td><code>task.passed</code></td><td>task=T03, note=attempt 1, commit=d6b332bda9bd06ea5989518f0cd5692d19aaad4b, seconds=24.6</td></tr>
+<tr><td class=muted>3:20:53 PM</td><td><code>checkpoint.green</code></td><td>tag=proofline/cp-5, sha=d6b332bda9bd06ea5989518f0cd5692d19aaad4b</td></tr>
+<tr><td class=muted>3:20:56 PM</td><td><code>checkpoint.push</code></td><td>ok=True, error=</td></tr>
+<tr><td class=muted>3:20:56 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:21:06 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:21:10 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:21:16 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=acceptance test red, result=0 passed, 3 failed, 0 errors</td></tr>
+<tr><td class=muted>3:21:22 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:21:26 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=3, reason=acceptance test red, result=1 passed, 2 failed, 0 errors</td></tr>
+<tr><td class=muted>3:21:26 PM</td><td><code>task.blocked</code></td><td>task=T04, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:21:26 PM</td><td><code>task.start</code></td><td>task=T07, title=Create Reading List page and route</td></tr>
+<tr><td class=muted>3:21:37 PM</td><td><code>task.test_did_not_load</code></td><td>task=T07</td></tr>
+<tr><td class=muted>3:21:38 PM</td><td><code>task.test_written</code></td><td>task=T07, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:21:41 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:21:44 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:21:48 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:21:48 PM</td><td><code>task.blocked</code></td><td>task=T07, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m frontend/src/ro</td></tr>
+<tr><td class=muted>3:21:48 PM</td><td><code>cr.waiting</code></td><td>until=3:29:13 PM</td></tr>
+<tr><td class=muted>3:22:50 PM</td><td><code>run.resume</code></td><td>phase=tasks, restarts=1</td></tr>
+<tr><td class=muted>3:22:50 PM</td><td><code>phase.tasks</code></td><td>pending=3</td></tr>
+<tr><td class=muted>3:22:50 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:22:55 PM</td><td><code>task.test_bad_import</code></td><td>task=T02</td></tr>
+<tr><td class=muted>3:23:00 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:23:08 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:09 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:23:17 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:17 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:23:20 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:20 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:23:20 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:23:21 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:23:22 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:23:27 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=acceptance test red, result=0 passed, 3 failed, 0 errors</td></tr>
+<tr><td class=muted>3:23:32 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:35 PM</td><td><code>task.test_revised</code></td><td>task=T04, reason=The test file incorrectly assumes the existence of a module &quot;../app&quot; which is not available, causing a module resolution error., cases=3, on_base=exit 1</td></tr>
+<tr><td class=muted>3:23:42 PM</td><td><code>run.resume</code></td><td>phase=tasks, restarts=1</td></tr>
+<tr><td class=muted>3:23:42 PM</td><td><code>phase.tasks</code></td><td>pending=2</td></tr>
+<tr><td class=muted>3:23:42 PM</td><td><code>task.resumed</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:23:43 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:23:43 PM</td><td><code>task.test_bad_import</code></td><td>task=T02</td></tr>
+<tr><td class=muted>3:23:44 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:23:51 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:52 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:23:56 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:23:56 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:24:02 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:24:02 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:24:02 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:24:03 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:24:03 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:24:07 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=acceptance test red, result=1 passed, 2 failed, 0 errors</td></tr>
+<tr><td class=muted>3:24:14 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:24:20 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=3, reason=acceptance test red, result=0 passed, 3 failed, 0 errors</td></tr>
+<tr><td class=muted>3:24:20 PM</td><td><code>task.blocked</code></td><td>task=T04, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:24:20 PM</td><td><code>task.start</code></td><td>task=T07, title=Create Reading List page and route</td></tr>
+<tr><td class=muted>3:24:31 PM</td><td><code>task.test_did_not_load</code></td><td>task=T07</td></tr>
+<tr><td class=muted>3:24:32 PM</td><td><code>task.test_written</code></td><td>task=T07, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:24:36 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:24:40 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:24:43 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:24:43 PM</td><td><code>task.blocked</code></td><td>task=T07, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m frontend/src/ro</td></tr>
+<tr><td class=muted>3:24:43 PM</td><td><code>cr.waiting</code></td><td>until=3:29:13 PM</td></tr>
+<tr><td class=muted>3:26:15 PM</td><td><code>run.resume</code></td><td>phase=tasks, restarts=1</td></tr>
+<tr><td class=muted>3:26:15 PM</td><td><code>phase.tasks</code></td><td>pending=3</td></tr>
+<tr><td class=muted>3:26:15 PM</td><td><code>task.start</code></td><td>task=T02, title=Add save/remove article routes</td></tr>
+<tr><td class=muted>3:26:16 PM</td><td><code>task.test_bad_import</code></td><td>task=T02</td></tr>
+<tr><td class=muted>3:26:17 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:26:22 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=0 passed, 0 failed, 0 errors</td></tr>
+<tr><td class=muted>3:26:23 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:26:29 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:26:29 PM</td><td><code>task.test_kept</code></td><td>task=T02, verdict=test is correct</td></tr>
+<tr><td class=muted>3:26:37 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:26:37 PM</td><td><code>task.blocked</code></td><td>task=T02, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/a</td></tr>
+<tr><td class=muted>3:26:37 PM</td><td><code>task.start</code></td><td>task=T04, title=Add reading‑list API endpoint</td></tr>
+<tr><td class=muted>3:26:38 PM</td><td><code>task.test_bad_import</code></td><td>task=T04</td></tr>
+<tr><td class=muted>3:26:39 PM</td><td><code>task.test_written</code></td><td>task=T04, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:26:43 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:26:46 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=2, reason=gate: syntax/guard</td></tr>
+<tr><td class=muted>3:26:50 PM</td><td><code>task.attempt_failed</code></td><td>task=T04, attempt=3, reason=acceptance test red, result=1 passed, 2 failed, 0 errors</td></tr>
+<tr><td class=muted>3:26:50 PM</td><td><code>task.blocked</code></td><td>task=T04, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/r</td></tr>
+<tr><td class=muted>3:26:50 PM</td><td><code>task.start</code></td><td>task=T07, title=Create Reading List page and route</td></tr>
+<tr><td class=muted>3:27:00 PM</td><td><code>task.test_did_not_load</code></td><td>task=T07</td></tr>
+<tr><td class=muted>3:27:01 PM</td><td><code>task.test_written</code></td><td>task=T07, result=exit 1, green=False</td></tr>
+<tr><td class=muted>3:27:06 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:27:09 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:27:13 PM</td><td><code>task.attempt_failed</code></td><td>task=T07, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>3:27:13 PM</td><td><code>task.blocked</code></td><td>task=T07, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m frontend/src/ro</td></tr>
+<tr><td class=muted>3:27:13 PM</td><td><code>cr.waiting</code></td><td>until=3:29:13 PM</td></tr>
+<tr><td class=muted>3:29:14 PM</td><td><code>phase.stop_new_tasks</code></td><td>at=3:29:14 PM</td></tr>
+<tr><td class=muted>3:29:14 PM</td><td><code>phase.final</code></td><td></td></tr>
+<tr><td class=muted>3:29:16 PM</td><td><code>final.gate</code></td><td>result=23 passed, 0 failed, 0 errors, regressions=0, sha=d6b332bda9bd06ea5989518f0cd5692d19aaad4b</td></tr>
+<tr><td class=muted>3:29:20 PM</td><td><code>run.finished</code></td><td>tasks_done=5, tasks=8, crs_applied=0</td></tr>
 </table>
 <h2>Honest gaps</h2><ul>
-<li>T01 Create reading list model and migration: failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+<li>T02 Add save/remove article routes: failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
 
 [1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
 
- [31m❯[39m backend/models/index.t01.test.js [2m([22m[2m0 test[22m[2m)[22m
+ [31m❯[39m backend/tests/articlesSaveRoutes.test.js [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32</li>
+<li>T04 Add reading‑list API endpoint: failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
 
-[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites </li>
-<li>T02 Add reading list API endpoints: failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.</li>
-<li>T03 Add reading list controller with duplicate and limit checks: failed after 3 attempts; last error: YOUR LAST ANSWER WAS IDENTICAL TO THE ONE BEFORE AND FAILED. Take a different approach.</li>
-<li>T04 Update navigation bar to show reading list count: task time budget used up</li>
-<li>Assumption: The &#x27;Save for later&#x27; button is only visible to signed-in users (not signed-out users).</li>
-<li>Assumption: The reading list is per-user and isolated; users cannot see others&#x27; saved articles.</li>
-<li>Assumption: The save timestamp is stored at the time of the POST /api/articles/:slug/save request.</li>
-<li>Assumption: The 51st article limit is enforced server-side; the frontend should not attempt to save beyond 50.</li>
-<li>Assumption: The &#x27;Reading list (N)&#x27; count reflects only the number of saved articles, not favorites or other actions.</li>
-<li>Assumption: Existing functionality (e.g., favorites, comments, authentication) remains unchanged and unaffected.</li>
-<li>Assumption: The slug uniquely identifies an article (as per existing codebase conventions).</li>
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/tests/readingListEndpoint.test.js [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Faile</li>
+<li>T07 Create Reading List page and route: acceptance test corrected once: The test expects the date format to match the raw ISO string, but the component formats the date using `toLocaleDateString()` which outputs &quot;1/1/2023&quot; instead of &quot;2023-01-01&quot;.; failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[</li>
+<li>Assumption: Human answer to the open questions: ok</li>
+<li>Assumption: The reading list is per-user and isolated; users cannot see each other&#x27;s saved articles.</li>
+<li>Assumption: The &#x27;date saved&#x27; displayed on the reading list page is the timestamp when the article was saved (i.e., when the save operation succeeded).</li>
+<li>Assumption: The &#x27;Save for later&#x27; / &#x27;Saved&#x27; button state is updated immediately after a successful save/delete operation (no optimistic UI fallback needed).</li>
+<li>Assumption: The /reading-list page is only accessible to signed-in users; signed-out users are redirected to sign-in or shown 401.</li>
+<li>Assumption: The navigation bar update for &#x27;Reading list (N)&#x27; reflects the current count of saved articles at the time of rendering (e.g., after login or after a save/delete).</li>
+<li>Assumption: The slug in /api/articles/:slug/save corresponds to the article&#x27;s slug used in the existing codebase (e.g., Article.slug).</li>
+<li>Assumption: The existing favorites functionality (e.g., /api/articles/:slug/favorite) remains unchanged and independent of the reading list feature.</li>
 </ul>
-<h2>Integrity</h2><p>Event chain: <b class=PASS>OK</b> (43 events) · head <code>73974e2a7b3e6a36f3ee73c4dba205125ed1cf0d0632396c3da0ff6e470e06ed</code><br>Config hash <code>5ce8bb3695584178f178ba296d54da8991720e81fc9afc6bbbbb08db048174f0</code> · endpoint allowlist: <code>127.0.0.1, tokens.therixai.com</code> · models: <code>event/qwen3-coder-next, local/mlx-community/Qwen3-Coder-30B-A3B-Instruct-3bit</code><br>Supervisor restarts: 0 (automatic, not human)<br>Re-check everything offline: <code>sh factory-logs/verify.sh</code></p></main>
+<h2>Integrity</h2><p>Event chain: <b class=PASS>OK</b> (277 events) · head <code>5877acb6101ba0f67c052c7df3ab29c4521f56515c9105e77f74f27437855140</code><br>Config hash <code>44f4dbab78665902c82e14a9bf17dd5e66457143f56e874946919d5bcc1292bc</code> · endpoint allowlist: <code>127.0.0.1, tokens.therixai.com</code> · models: <code>event/qwen3-coder-next, local/mlx-community/Qwen3-Coder-30B-A3B-Instruct-3bit</code><br>Supervisor restarts: 0 (automatic, not human)<br>Re-check everything offline: <code>sh factory-logs/verify.sh</code></p></main>

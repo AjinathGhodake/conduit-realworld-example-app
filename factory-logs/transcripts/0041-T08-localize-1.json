@@ -1,0 +1,15 @@
+{
+ "model": "openrouter/openai/gpt-oss-120b",
+ "tag": "T08-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Show reading\u2011list count in Navbar\nSTEPS: Fetch the reading\u2011list count for signed\u2011in users (e.g., via getUser reading\u2011list endpoint) and display 'Reading list (N)' in the navigation bar. Hide the link for signed\u2011out users.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nfrontend/src/components/Navbar/Navbar.jsx\nfrontend/src/styles.css\nbackend/controllers/articles.js\nfrontend/src/components/AuthorInfo/AuthorInfo.jsx\nfrontend/src/components/Navbar/DropdownMenu.jsx\nbackend/helper/helpers.js\nbackend/index.js\nbackend/routes/user.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nfrontend/src/components/CommentList/CommentAuthor.jsx\nfrontend/src/services/getUser.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"frontend/src/components/Navbar/Navbar.jsx\",\"frontend/src/services/getUser.js\",\"backend/routes/user.js\"]}"
+}

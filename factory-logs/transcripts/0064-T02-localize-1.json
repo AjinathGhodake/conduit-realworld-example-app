@@ -1,0 +1,15 @@
+{
+ "model": "openrouter-think/moonshotai/kimi-k2.7-code",
+ "tag": "T02-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Add save/remove article routes\nSTEPS: Import the new controller functions. Add POST /api/articles/:slug/save and DELETE /api/articles/:slug/save routes, applying authentication middleware.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/routes/articles.js\nbackend/controllers/articles.js\nfrontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\nfrontend/src/components/ArticlesPreview/ArticlesPreview.jsx\nbackend/routes/articles/comments.js\nfrontend/src/routes/Article/Article.jsx\nfrontend/src/routes/HomeArticles.jsx\nfrontend/src/routes/Profile/ProfileArticles.jsx\nfrontend/src/routes/Profile/ProfileFavArticles.jsx\nfrontend/src/services/getArticles.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"backend/routes/articles.js\",\"backend/controllers/articles.js\"]}"
+}

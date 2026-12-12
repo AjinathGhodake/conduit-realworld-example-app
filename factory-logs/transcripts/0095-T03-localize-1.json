@@ -1,0 +1,15 @@
+{
+ "model": "openrouter/qwen/qwen3-coder",
+ "tag": "T03-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Implement save/remove controller logic\nSTEPS: Add saveArticle and removeSavedArticle functions. Verify authentication, enforce 50\u2011article limit, prevent duplicates, and handle 401/403 responses. Use ReadingList model for DB operations.\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/controllers/articles.js\nbackend/models/ReadingList.js\nbackend/migrations/20230101000000-create-reading-list.js\nfrontend/src/components/ArticleAuthorButtons/ArticleAuthorButtons.jsx\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nbackend/models/Article.js\nbackend/controllers/favorites.js\nfrontend/src/components/Navbar/Navbar.jsx\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"backend/controllers/articles.js\",\"backend/models/ReadingList.js\"]}"
+}

@@ -24,7 +24,7 @@ print(f"manifest OK: {len(m['files'])} files; expected head {m['chain_head']}")
 sys.exit(0 if prev == m["chain_head"] else 1)
 PY
 [ $? -eq 0 ] || exit 1
-TEST_CMD="${TEST_CMD:-npm test --silent}"
+TEST_CMD="${TEST_CMD:-set -a; . backend/.env; set +a; CI=1 npx vitest run}"
 if [ "${SKIP_TESTS:-0}" = "1" ] || [ -z "$TEST_CMD" ]; then echo "tests: skipped"; exit 0; fi
 echo "re-running tests: $TEST_CMD"
 sh -c "$TEST_CMD"
