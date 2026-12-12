@@ -1,0 +1,15 @@
+{
+ "model": "event/qwen3-coder-next",
+ "tag": "T02-localize-1",
+ "messages": [
+  {
+   "role": "system",
+   "content": "You are a careful senior software engineer working inside an automated software factory.\nNo human reads your reply: a program parses it. Follow the requested output format exactly and add nothing outside it.\nWork on the EXISTING codebase: keep changes small, match the existing style, never invent files or APIs that are not shown, and never add new third-party dependencies.\n"
+  },
+  {
+   "role": "user",
+   "content": "TASK: Add reading list API endpoints\nSTEPS: ['Add POST /api/articles/:slug/save endpoint in articles.js routes', 'Add DELETE /api/articles/:slug/save endpoint in articles.js routes', 'Add GET /api/user/reading-list endpoint in user.js routes']\n\nWhich files must be read or changed to do this task? Choose at most 4 paths, ONLY from this list:\nbackend/routes/articles.js\nbackend/controllers/articles.js\nbackend/controllers/user.js\nbackend/index.js\nfrontend/src/components/CommentList/CommentList.jsx\nfrontend/src/services/getArticles.js\nfrontend/src/components/ArticleEditorForm/ArticleEditorForm.jsx\nfrontend/src/routes/Profile/ProfileArticles.jsx\nfrontend/src/routes/Profile/ProfileFavArticles.jsx\nbackend/controllers/comments.js\nfrontend/src/routes/Article/Article.jsx\nbackend/routes/articles/comments.js\nbackend/seeders/20220427123222-create-articles.js\n\nReply with ONLY this JSON, nothing else:\n{\"files\":[\"path\"]}\n"
+  }
+ ],
+ "reply": "{\"files\":[\"backend/routes/articles.js\",\"backend/routes/user.js\",\"backend/controllers/articles.js\",\"backend/controllers/user.js\"]}"
+}

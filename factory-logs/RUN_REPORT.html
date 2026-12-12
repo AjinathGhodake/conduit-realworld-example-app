@@ -1,0 +1,94 @@
+<!doctype html><meta charset=utf-8><title>Proofline run report</title><style>
+body{font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#0f1115;color:#e6e6e6}
+main{max-width:1100px;margin:0 auto;padding:24px}
+h1{margin:0 0 4px;font-size:24px} h2{margin:28px 0 8px;font-size:18px;border-bottom:1px solid #2a2f3a;padding-bottom:4px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.tile{background:#171a21;border:1px solid #2a2f3a;border-radius:8px;padding:10px 14px;min-width:130px}
+.tile b{display:block;font-size:22px} .tile span{color:#9aa3b2;font-size:12px}
+.PASS{color:#4ade80} .PARTIAL{color:#fbbf24} .FAIL{color:#f87171}
+table{border-collapse:collapse;width:100%;font-size:13px} td,th{border-bottom:1px solid #2a2f3a;padding:6px 8px;text-align:left;vertical-align:top}
+th{color:#9aa3b2;font-weight:600} code{background:#1d212b;padding:1px 4px;border-radius:4px;font-size:12px}
+.muted{color:#9aa3b2} pre{background:#171a21;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:12px}
+.cr{background:#171a21;border:1px solid #3b3f4a;border-left:4px solid #60a5fa;border-radius:8px;padding:12px;margin:10px 0}
+</style><main>
+<h1>Proofline run report</h1><div class=muted> · started 1:54:07 PM · start <code>5e127d8569</code> → final <code>5e127d8569</code></div>
+<div class=bar><div class=tile><b class='FAIL'>FAIL</b><span>verdict</span></div><div class=tile><b>0/8</b><span>tasks done</span></div><div class=tile><b>0/0</b><span>change requests applied</span></div><div class=tile><b>12 → 12</b><span>tests passing (before → after)</span></div><div class=tile><b>0</b><span>new failures vs baseline</span></div><div class=tile><b>0</b><span>human interventions</span></div><div class=tile><b>23m 40s</b><span>wall time</span></div></div>
+<h2>Tests</h2><table><tr><th></th><th>passed</th><th>failed</th><th>errors</th><th>command</th></tr><tr><td>Baseline (before)</td><td>12</td><td>0</td><td>0</td><td><code>npm test --silent</code></td></tr><tr><td>Final (after)</td><td>12</td><td>0</td><td>0</td><td><code>npm test --silent</code></td></tr></table>
+<h2>Traceability: requirement → task → commit → test</h2><table><tr><th>Req</th><th>Task</th><th>Status</th><th>Attempts</th><th>Commit</th><th>Acceptance test</th><th>Result</th></tr>
+<tr><td>R2,R3,R4,R5,R6,R7,R8,R9,R10,R11,R12,R13</td><td>T01 Create reading list model and migration</td><td>⛔ blocked</td><td>3</td><td><code></code></td><td>backend/models/index.test.js</td><td></td></tr>
+<tr><td>R10,R11,R12,R13</td><td>T02 Add reading list API endpoints</td><td>⛔ blocked</td><td>2</td><td><code></code></td><td>backend/controllers/articles.test.js</td><td></td></tr>
+<tr><td>R10,R11,R12,R13</td><td>T03 Implement reading list controller logic</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R10,R11,R12</td><td>T04 Add reading list frontend service functions</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R1,R3,R4</td><td>T05 Update Article component to show Save for later button</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R5,R6,R7,R8</td><td>T06 Create Reading List page component</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R9</td><td>T07 Update navigation bar to show reading list count</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+<tr><td>R10,R11,R12</td><td>T08 Add authentication middleware for reading list endpoints</td><td>… pending</td><td>0</td><td><code></code></td><td></td><td></td></tr>
+</table>
+<h2>Requirements (v1)</h2><table><tr><th>ID</th><th>Requirement</th><th>Acceptance</th></tr>
+<tr><td>R1</td><td>On every article page, a signed-in user sees a &#x27;Save for later&#x27; button.</td><td>WHEN a signed-in user visits an article page THEN they see a &#x27;Save for later&#x27; button<br>WHEN a signed-out user visits an article page THEN they do not see a &#x27;Save for later&#x27; button</td></tr>
+<tr><td>R2</td><td>Clicking the &#x27;Save for later&#x27; button saves the article for the current user.</td><td>WHEN a signed-in user clicks the &#x27;Save for later&#x27; button on an article page THEN the article is saved to their reading list<br>WHEN the same article is saved again by the same user THEN no duplicate entry is created</td></tr>
+<tr><td>R3</td><td>After saving, the button label changes to &#x27;Saved&#x27;.</td><td>WHEN an article is saved for the current user THEN the button label updates to &#x27;Saved&#x27;<br>WHEN the article is not saved for the current user THEN the button label remains &#x27;Save for later&#x27;</td></tr>
+<tr><td>R4</td><td>Clicking the &#x27;Saved&#x27; button removes the article from the user&#x27;s reading list.</td><td>WHEN a signed-in user clicks the &#x27;Saved&#x27; button on an article page THEN the article is removed from their reading list<br>WHEN the article is removed THEN the button label reverts to &#x27;Save for later&#x27;</td></tr>
+<tr><td>R5</td><td>A new page at /reading-list shows the user&#x27;s saved articles.</td><td>WHEN a signed-in user navigates to /reading-list THEN they see a list of their saved articles<br>WHEN a signed-out user navigates to /reading-list THEN they are redirected or blocked (401)</td></tr>
+<tr><td>R6</td><td>Saved articles on /reading-list are ordered newest saved first.</td><td>WHEN a user has multiple saved articles on /reading-list THEN the most recently saved article appears first</td></tr>
+<tr><td>R7</td><td>Each saved article on /reading-list displays title, author, and date saved.</td><td>WHEN a saved article is displayed on /reading-list THEN it shows the article title, author name, and date it was saved</td></tr>
+<tr><td>R8</td><td>If the user&#x27;s reading list is empty, /reading-list shows &#x27;Nothing saved yet&#x27;.</td><td>WHEN a signed-in user has no saved articles and visits /reading-list THEN the page displays &#x27;Nothing saved yet&#x27;</td></tr>
+<tr><td>R9</td><td>The navigation bar shows &#x27;Reading list (N)&#x27; for signed-in users, where N is the number of saved articles.</td><td>WHEN a signed-in user has N saved articles THEN the navigation bar displays &#x27;Reading list (N)&#x27;<br>WHEN a signed-out user views the navigation bar THEN &#x27;Reading list (N)&#x27; is not shown</td></tr>
+<tr><td>R10</td><td>POST /api/articles/:slug/save saves the article for the signed-in user.</td><td>WHEN a signed-in user sends a POST request to /api/articles/:slug/save THEN the article is saved to their reading list<br>WHEN a signed-out user sends a POST request to /api/articles/:slug/save THEN the server returns 401<br>WHEN the same article is saved twice via POST to /api/articles/:slug/save THEN no duplicate entry is created</td></tr>
+<tr><td>R11</td><td>DELETE /api/articles/:slug/save removes the article from the signed-in user&#x27;s reading list.</td><td>WHEN a signed-in user sends a DELETE request to /api/articles/:slug/save THEN the article is removed from their reading list<br>WHEN a signed-out user sends a DELETE request to /api/articles/:slug/save THEN the server returns 401</td></tr>
+<tr><td>R12</td><td>GET /api/user/reading-list returns the signed-in user&#x27;s saved articles, newest first.</td><td>WHEN a signed-in user sends a GET request to /api/user/reading-list THEN the response includes their saved articles ordered newest saved first<br>WHEN a signed-out user sends a GET request to /api/user/reading-list THEN the server returns 401<br>WHEN a user has no saved articles and sends a GET request to /api/user/reading-list THEN the response includes an empty list</td></tr>
+<tr><td>R13</td><td>A user can save at most 50 articles.</td><td>WHEN a user attempts to save a 51st article THEN the save operation is rejected and the article is not added<br>WHEN a user attempts to save a 51st article via API THEN the server returns a 403 Forbidden response</td></tr>
+</table>
+<h2>Self-corrections</h2><table><tr><th>Time</th><th>Task</th><th>Attempt</th><th>Why it failed (fed back to the model)</th></tr>
+<tr><td>2:02:33 PM</td><td>T01</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>2:03:40 PM</td><td>T01</td><td>2</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>2:04:39 PM</td><td>T01</td><td>3</td><td>acceptance test red <span class=muted></span></td></tr>
+<tr><td>2:13:50 PM</td><td>T02</td><td>1</td><td>acceptance test red <span class=muted></span></td></tr>
+</table>
+<h2>Models and usage</h2><p>11 calls · 11 ok · 0 failed/retried · 0 cache hits · 22,755 prompt + 9,165 completion tokens</p><table><tr><th>Model</th><th>ok</th><th>failed</th><th>tokens</th><th>avg latency</th></tr>
+<tr><td><code>event/qwen3-coder-next</code></td><td>11</td><td>0</td><td>31,920</td><td>95.7s</td></tr>
+</table>
+<h2>Timeline</h2><table>
+<tr><td class=muted>1:54:07 PM</td><td><code>run.start</code></td><td>start_sha=5e127d8569b300e0a21dc2c20ea680da4967b1aa, branch=main, hard_stop=2:20:00 PM, config_hash=e10c3f19523bba8050069c0c7269e635b0648dd8cd58516b5bff82cc42146aa6, pid=8298, stdin_is_tty=False, repo_dirty_at_start=False</td></tr>
+<tr><td class=muted>1:54:09 PM</td><td><code>run.probe</code></td><td>model=event/qwen3-coder-next, json_ok=True, latency_s=1.9</td></tr>
+<tr><td class=muted>1:54:09 PM</td><td><code>phase.baseline</code></td><td></td></tr>
+<tr><td class=muted>1:54:13 PM</td><td><code>phase.spec</code></td><td></td></tr>
+<tr><td class=muted>1:58:43 PM</td><td><code>phase.plan</code></td><td></td></tr>
+<tr><td class=muted>2:00:17 PM</td><td><code>phase.tasks</code></td><td>pending=8</td></tr>
+<tr><td class=muted>2:00:17 PM</td><td><code>task.start</code></td><td>task=T01, title=Create reading list model and migration</td></tr>
+<tr><td class=muted>2:01:01 PM</td><td><code>task.test_written</code></td><td>task=T01, result=exit 1, green=False</td></tr>
+<tr><td class=muted>2:02:33 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>2:03:40 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=2, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>2:04:39 PM</td><td><code>task.attempt_failed</code></td><td>task=T01, attempt=3, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>2:04:39 PM</td><td><code>task.blocked</code></td><td>task=T01, note=failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/models/</td></tr>
+<tr><td class=muted>2:04:39 PM</td><td><code>task.start</code></td><td>task=T02, title=Add reading list API endpoints</td></tr>
+<tr><td class=muted>2:06:39 PM</td><td><code>task.test_written</code></td><td>task=T02, result=exit 1, green=False</td></tr>
+<tr><td class=muted>2:13:50 PM</td><td><code>task.attempt_failed</code></td><td>task=T02, attempt=1, reason=acceptance test red, result=exit 1</td></tr>
+<tr><td class=muted>2:17:46 PM</td><td><code>task.blocked</code></td><td>task=T02, note=run deadline reached, commit=, seconds=787.9</td></tr>
+<tr><td class=muted>2:17:46 PM</td><td><code>phase.stop_new_tasks</code></td><td>at=2:17:46 PM</td></tr>
+<tr><td class=muted>2:17:46 PM</td><td><code>phase.final</code></td><td></td></tr>
+<tr><td class=muted>2:17:47 PM</td><td><code>final.gate</code></td><td>result=12 passed, 0 failed, 0 errors, regressions=0, sha=5e127d8569b300e0a21dc2c20ea680da4967b1aa</td></tr>
+<tr><td class=muted>2:17:47 PM</td><td><code>run.finished</code></td><td>tasks_done=0, tasks=8, crs_applied=0</td></tr>
+</table>
+<h2>Honest gaps</h2><ul>
+<li>T01 Create reading list model and migration: failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:
+
+[1m[46m RUN [49m[22m [36mv4.0.18 [39m[90m/Users/aj/workspace/rehearsal-conduit[39m
+
+ [31m❯[39m backend/models/index.test.js [2m([22m[2m0 test[22m[2m)[22m
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 1 [</li>
+<li>T02 Add reading list API endpoints: run deadline reached</li>
+<li>Assumption: The 51st article is rejected with a 403 Forbidden status to prevent silent failures and clearly communicate the limit.</li>
+<li>Assumption: The &#x27;date saved&#x27; is stored as a timestamp (e.g., createdAt) on the reading list entry.</li>
+<li>Assumption: The reading list is per-user and isolated; users cannot see others&#x27; saved articles.</li>
+<li>Assumption: The &#x27;Save for later&#x27; button is only visible to authenticated users (i.e., after successful sign-in).</li>
+<li>Assumption: Existing functionality (e.g., favorites, comments, profiles) remains unchanged and unaffected by reading list features.</li>
+<li>Assumption: The article slug uniquely identifies the article for save/delete operations.</li>
+<li>Assumption: The reading list does not affect article availability or visibility elsewhere (e.g., feed, search).</li>
+</ul>
+<h2>Integrity</h2><p>Event chain: <b class=PASS>OK</b> (28 events) · head <code>9e11f79d706ead11b2f7c5da6e5aa1e69360df4bb87ed12d55c1fd06be61c662</code><br>Config hash <code>e10c3f19523bba8050069c0c7269e635b0648dd8cd58516b5bff82cc42146aa6</code> · endpoint allowlist: <code>127.0.0.1, tokens.therixai.com</code> · models: <code>event/qwen3-coder-next, local/mlx-community/Qwen3-Coder-30B-A3B-Instruct-3bit</code><br>Supervisor restarts: 0 (automatic, not human)<br>Re-check everything offline: <code>sh factory-logs/verify.sh</code></p></main>

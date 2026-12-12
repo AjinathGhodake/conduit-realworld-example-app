@@ -1,0 +1,11 @@
+{
+ "model": "event/qwen3-coder-next",
+ "tag": "probe",
+ "messages": [
+  {
+   "role": "user",
+   "content": "Reply with exactly this JSON: {\"ok\": true}"
+  }
+ ],
+ "reply": "```json\n{\"ok\": true}\n```"
+}

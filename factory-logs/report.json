@@ -1,0 +1,696 @@
+{
+  "title": "Proofline run report",
+  "team": "",
+  "verdict": "FAIL",
+  "started_at": 1797063847.6525,
+  "finished_at": 1797065267.7042801,
+  "wall_time": "23m 40s",
+  "start_sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa",
+  "final_sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa",
+  "final_tag": "proofline/final",
+  "repo_branch": "main",
+  "tasks_done": 0,
+  "tasks_total": 8,
+  "human_interventions": 0,
+  "supervisor_restarts": 0,
+  "toolchain": {
+    "lang": "node",
+    "framework": "vitest",
+    "install": "bash ~/.proofline/rehearsal-install.sh",
+    "test": "npm test --silent",
+    "test_one": "npx vitest run {files}",
+    "lint": ""
+  },
+  "test_mode": "tests",
+  "baseline": {
+    "passed": 12,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "code": 0,
+    "parsed": true,
+    "duration": 0.8,
+    "cmd": "npm test --silent",
+    "failing": [],
+    "flaky": []
+  },
+  "final_tests": {
+    "passed": 12,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "code": 0,
+    "parsed": true,
+    "duration": 0.7,
+    "cmd": "npm test --silent",
+    "failing": []
+  },
+  "regressions": [],
+  "requirements": [
+    {
+      "id": "R1",
+      "text": "On every article page, a signed-in user sees a 'Save for later' button.",
+      "acceptance": [
+        "WHEN a signed-in user visits an article page THEN they see a 'Save for later' button",
+        "WHEN a signed-out user visits an article page THEN they do not see a 'Save for later' button"
+      ]
+    },
+    {
+      "id": "R2",
+      "text": "Clicking the 'Save for later' button saves the article for the current user.",
+      "acceptance": [
+        "WHEN a signed-in user clicks the 'Save for later' button on an article page THEN the article is saved to their reading list",
+        "WHEN the same article is saved again by the same user THEN no duplicate entry is created"
+      ]
+    },
+    {
+      "id": "R3",
+      "text": "After saving, the button label changes to 'Saved'.",
+      "acceptance": [
+        "WHEN an article is saved for the current user THEN the button label updates to 'Saved'",
+        "WHEN the article is not saved for the current user THEN the button label remains 'Save for later'"
+      ]
+    },
+    {
+      "id": "R4",
+      "text": "Clicking the 'Saved' button removes the article from the user's reading list.",
+      "acceptance": [
+        "WHEN a signed-in user clicks the 'Saved' button on an article page THEN the article is removed from their reading list",
+        "WHEN the article is removed THEN the button label reverts to 'Save for later'"
+      ]
+    },
+    {
+      "id": "R5",
+      "text": "A new page at /reading-list shows the user's saved articles.",
+      "acceptance": [
+        "WHEN a signed-in user navigates to /reading-list THEN they see a list of their saved articles",
+        "WHEN a signed-out user navigates to /reading-list THEN they are redirected or blocked (401)"
+      ]
+    },
+    {
+      "id": "R6",
+      "text": "Saved articles on /reading-list are ordered newest saved first.",
+      "acceptance": [
+        "WHEN a user has multiple saved articles on /reading-list THEN the most recently saved article appears first"
+      ]
+    },
+    {
+      "id": "R7",
+      "text": "Each saved article on /reading-list displays title, author, and date saved.",
+      "acceptance": [
+        "WHEN a saved article is displayed on /reading-list THEN it shows the article title, author name, and date it was saved"
+      ]
+    },
+    {
+      "id": "R8",
+      "text": "If the user's reading list is empty, /reading-list shows 'Nothing saved yet'.",
+      "acceptance": [
+        "WHEN a signed-in user has no saved articles and visits /reading-list THEN the page displays 'Nothing saved yet'"
+      ]
+    },
+    {
+      "id": "R9",
+      "text": "The navigation bar shows 'Reading list (N)' for signed-in users, where N is the number of saved articles.",
+      "acceptance": [
+        "WHEN a signed-in user has N saved articles THEN the navigation bar displays 'Reading list (N)'",
+        "WHEN a signed-out user views the navigation bar THEN 'Reading list (N)' is not shown"
+      ]
+    },
+    {
+      "id": "R10",
+      "text": "POST /api/articles/:slug/save saves the article for the signed-in user.",
+      "acceptance": [
+        "WHEN a signed-in user sends a POST request to /api/articles/:slug/save THEN the article is saved to their reading list",
+        "WHEN a signed-out user sends a POST request to /api/articles/:slug/save THEN the server returns 401",
+        "WHEN the same article is saved twice via POST to /api/articles/:slug/save THEN no duplicate entry is created"
+      ]
+    },
+    {
+      "id": "R11",
+      "text": "DELETE /api/articles/:slug/save removes the article from the signed-in user's reading list.",
+      "acceptance": [
+        "WHEN a signed-in user sends a DELETE request to /api/articles/:slug/save THEN the article is removed from their reading list",
+        "WHEN a signed-out user sends a DELETE request to /api/articles/:slug/save THEN the server returns 401"
+      ]
+    },
+    {
+      "id": "R12",
+      "text": "GET /api/user/reading-list returns the signed-in user's saved articles, newest first.",
+      "acceptance": [
+        "WHEN a signed-in user sends a GET request to /api/user/reading-list THEN the response includes their saved articles ordered newest saved first",
+        "WHEN a signed-out user sends a GET request to /api/user/reading-list THEN the server returns 401",
+        "WHEN a user has no saved articles and sends a GET request to /api/user/reading-list THEN the response includes an empty list"
+      ]
+    },
+    {
+      "id": "R13",
+      "text": "A user can save at most 50 articles.",
+      "acceptance": [
+        "WHEN a user attempts to save a 51st article THEN the save operation is rejected and the article is not added",
+        "WHEN a user attempts to save a 51st article via API THEN the server returns a 403 Forbidden response"
+      ]
+    }
+  ],
+  "req_version": 1,
+  "requirement_history": [
+    {
+      "version": 1,
+      "at": 1797064002.957272,
+      "requirements": [
+        {
+          "id": "R1",
+          "text": "On every article page, a signed-in user sees a 'Save for later' button.",
+          "acceptance": [
+            "WHEN a signed-in user visits an article page THEN they see a 'Save for later' button",
+            "WHEN a signed-out user visits an article page THEN they do not see a 'Save for later' button"
+          ]
+        },
+        {
+          "id": "R2",
+          "text": "Clicking the 'Save for later' button saves the article for the current user.",
+          "acceptance": [
+            "WHEN a signed-in user clicks the 'Save for later' button on an article page THEN the article is saved to their reading list",
+            "WHEN the same article is saved again by the same user THEN no duplicate entry is created"
+          ]
+        },
+        {
+          "id": "R3",
+          "text": "After saving, the button label changes to 'Saved'.",
+          "acceptance": [
+            "WHEN an article is saved for the current user THEN the button label updates to 'Saved'",
+            "WHEN the article is not saved for the current user THEN the button label remains 'Save for later'"
+          ]
+        },
+        {
+          "id": "R4",
+          "text": "Clicking the 'Saved' button removes the article from the user's reading list.",
+          "acceptance": [
+            "WHEN a signed-in user clicks the 'Saved' button on an article page THEN the article is removed from their reading list",
+            "WHEN the article is removed THEN the button label reverts to 'Save for later'"
+          ]
+        },
+        {
+          "id": "R5",
+          "text": "A new page at /reading-list shows the user's saved articles.",
+          "acceptance": [
+            "WHEN a signed-in user navigates to /reading-list THEN they see a list of their saved articles",
+            "WHEN a signed-out user navigates to /reading-list THEN they are redirected or blocked (401)"
+          ]
+        },
+        {
+          "id": "R6",
+          "text": "Saved articles on /reading-list are ordered newest saved first.",
+          "acceptance": [
+            "WHEN a user has multiple saved articles on /reading-list THEN the most recently saved article appears first"
+          ]
+        },
+        {
+          "id": "R7",
+          "text": "Each saved article on /reading-list displays title, author, and date saved.",
+          "acceptance": [
+            "WHEN a saved article is displayed on /reading-list THEN it shows the article title, author name, and date it was saved"
+          ]
+        },
+        {
+          "id": "R8",
+          "text": "If the user's reading list is empty, /reading-list shows 'Nothing saved yet'.",
+          "acceptance": [
+            "WHEN a signed-in user has no saved articles and visits /reading-list THEN the page displays 'Nothing saved yet'"
+          ]
+        },
+        {
+          "id": "R9",
+          "text": "The navigation bar shows 'Reading list (N)' for signed-in users, where N is the number of saved articles.",
+          "acceptance": [
+            "WHEN a signed-in user has N saved articles THEN the navigation bar displays 'Reading list (N)'",
+            "WHEN a signed-out user views the navigation bar THEN 'Reading list (N)' is not shown"
+          ]
+        },
+        {
+          "id": "R10",
+          "text": "POST /api/articles/:slug/save saves the article for the signed-in user.",
+          "acceptance": [
+            "WHEN a signed-in user sends a POST request to /api/articles/:slug/save THEN the article is saved to their reading list",
+            "WHEN a signed-out user sends a POST request to /api/articles/:slug/save THEN the server returns 401",
+            "WHEN the same article is saved twice via POST to /api/articles/:slug/save THEN no duplicate entry is created"
+          ]
+        },
+        {
+          "id": "R11",
+          "text": "DELETE /api/articles/:slug/save removes the article from the signed-in user's reading list.",
+          "acceptance": [
+            "WHEN a signed-in user sends a DELETE request to /api/articles/:slug/save THEN the article is removed from their reading list",
+            "WHEN a signed-out user sends a DELETE request to /api/articles/:slug/save THEN the server returns 401"
+          ]
+        },
+        {
+          "id": "R12",
+          "text": "GET /api/user/reading-list returns the signed-in user's saved articles, newest first.",
+          "acceptance": [
+            "WHEN a signed-in user sends a GET request to /api/user/reading-list THEN the response includes their saved articles ordered newest saved first",
+            "WHEN a signed-out user sends a GET request to /api/user/reading-list THEN the server returns 401",
+            "WHEN a user has no saved articles and sends a GET request to /api/user/reading-list THEN the response includes an empty list"
+          ]
+        },
+        {
+          "id": "R13",
+          "text": "A user can save at most 50 articles.",
+          "acceptance": [
+            "WHEN a user attempts to save a 51st article THEN the save operation is rejected and the article is not added",
+            "WHEN a user attempts to save a 51st article via API THEN the server returns a 403 Forbidden response"
+          ]
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    "The 51st article is rejected with a 403 Forbidden status to prevent silent failures and clearly communicate the limit.",
+    "The 'date saved' is stored as a timestamp (e.g., createdAt) on the reading list entry.",
+    "The reading list is per-user and isolated; users cannot see others' saved articles.",
+    "The 'Save for later' button is only visible to authenticated users (i.e., after successful sign-in).",
+    "Existing functionality (e.g., favorites, comments, profiles) remains unchanged and unaffected by reading list features.",
+    "The article slug uniquely identifies the article for save/delete operations.",
+    "The reading list does not affect article availability or visibility elsewhere (e.g., feed, search)."
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "Create reading list model and migration",
+      "req_ids": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "status": "blocked",
+      "attempts": 3,
+      "commit": null,
+      "tests_added": [
+        "backend/models/index.test.js"
+      ],
+      "test_result": null,
+      "notes": [
+        "failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv4.0.18 \u001b[39m\u001b[90m/Users/aj/workspace/rehearsal-conduit\u001b[39m\n\n \u001b[31m❯\u001b[39m backend/models/index.test.js \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Suites 1 \u001b[49m\u001b[22m\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[39m\n\n\u001b[41m\u001b[1m "
+      ],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": 1797064217.1853619,
+      "finished_at": 1797064479.0820138
+    },
+    {
+      "id": "T02",
+      "title": "Add reading list API endpoints",
+      "req_ids": [
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "status": "blocked",
+      "attempts": 2,
+      "commit": null,
+      "tests_added": [
+        "backend/controllers/articles.test.js"
+      ],
+      "test_result": null,
+      "notes": [
+        "run deadline reached"
+      ],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": 1797064479.083501,
+      "finished_at": 1797065266.978205
+    },
+    {
+      "id": "T03",
+      "title": "Implement reading list controller logic",
+      "req_ids": [
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "T04",
+      "title": "Add reading list frontend service functions",
+      "req_ids": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "T05",
+      "title": "Update Article component to show Save for later button",
+      "req_ids": [
+        "R1",
+        "R3",
+        "R4"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "T06",
+      "title": "Create Reading List page component",
+      "req_ids": [
+        "R5",
+        "R6",
+        "R7",
+        "R8"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "T07",
+      "title": "Update navigation bar to show reading list count",
+      "req_ids": [
+        "R9"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    },
+    {
+      "id": "T08",
+      "title": "Add authentication middleware for reading list endpoints",
+      "req_ids": [
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "status": "pending",
+      "attempts": 0,
+      "commit": null,
+      "tests_added": [],
+      "test_result": null,
+      "notes": [],
+      "cr_version": null,
+      "kind": "build",
+      "started_at": null,
+      "finished_at": null
+    }
+  ],
+  "crs": [],
+  "usage": {
+    "calls": 11,
+    "ok": 11,
+    "failed": 0,
+    "cached": 0,
+    "prompt_tokens": 22755,
+    "completion_tokens": 9165,
+    "by_model": {
+      "event/qwen3-coder-next": {
+        "ok": 11,
+        "failed": 0,
+        "tokens": 31920,
+        "avg_latency_s": 95.7
+      }
+    }
+  },
+  "failures": [
+    {
+      "ts": 1797064353.726,
+      "task": "T01",
+      "attempt": 1,
+      "reason": "acceptance test red",
+      "detail": null
+    },
+    {
+      "ts": 1797064420.274,
+      "task": "T01",
+      "attempt": 2,
+      "reason": "acceptance test red",
+      "detail": null
+    },
+    {
+      "ts": 1797064479.054,
+      "task": "T01",
+      "attempt": 3,
+      "reason": "acceptance test red",
+      "detail": null
+    },
+    {
+      "ts": 1797065030.924,
+      "task": "T02",
+      "attempt": 1,
+      "reason": "acceptance test red",
+      "detail": null
+    }
+  ],
+  "timeline": [
+    {
+      "ts": 1797063847.717,
+      "kind": "run.start",
+      "data": {
+        "start_sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa",
+        "branch": "main",
+        "hard_stop": "2:20:00 PM",
+        "config_hash": "e10c3f19523bba8050069c0c7269e635b0648dd8cd58516b5bff82cc42146aa6",
+        "pid": 8298,
+        "stdin_is_tty": false,
+        "repo_dirty_at_start": false,
+        "brief_chars": 869
+      }
+    },
+    {
+      "ts": 1797063849.63,
+      "kind": "run.probe",
+      "data": {
+        "model": "event/qwen3-coder-next",
+        "json_ok": true,
+        "latency_s": 1.9
+      }
+    },
+    {
+      "ts": 1797063849.631,
+      "kind": "phase.baseline",
+      "data": {}
+    },
+    {
+      "ts": 1797063853.318,
+      "kind": "phase.spec",
+      "data": {}
+    },
+    {
+      "ts": 1797064123.341,
+      "kind": "phase.plan",
+      "data": {}
+    },
+    {
+      "ts": 1797064217.184,
+      "kind": "phase.tasks",
+      "data": {
+        "pending": 8
+      }
+    },
+    {
+      "ts": 1797064217.21,
+      "kind": "task.start",
+      "data": {
+        "task": "T01",
+        "title": "Create reading list model and migration"
+      }
+    },
+    {
+      "ts": 1797064261.912,
+      "kind": "task.test_written",
+      "data": {
+        "task": "T01",
+        "result": "exit 1",
+        "green": false
+      }
+    },
+    {
+      "ts": 1797064353.726,
+      "kind": "task.attempt_failed",
+      "data": {
+        "task": "T01",
+        "attempt": 1,
+        "reason": "acceptance test red",
+        "result": "exit 1"
+      }
+    },
+    {
+      "ts": 1797064420.274,
+      "kind": "task.attempt_failed",
+      "data": {
+        "task": "T01",
+        "attempt": 2,
+        "reason": "acceptance test red",
+        "result": "exit 1"
+      }
+    },
+    {
+      "ts": 1797064479.054,
+      "kind": "task.attempt_failed",
+      "data": {
+        "task": "T01",
+        "attempt": 3,
+        "reason": "acceptance test red",
+        "result": "exit 1"
+      }
+    },
+    {
+      "ts": 1797064479.083,
+      "kind": "task.blocked",
+      "data": {
+        "task": "T01",
+        "note": "failed after 3 attempts; last error: PREVIOUS ATTEMPT FAILED: the test still fails:\n\n\u001b[1m\u001b[46m RUN \u001b[49m\u001b[22m \u001b[36mv4.0.18 \u001b[39m\u001b[90m/Users/aj/workspace/rehearsal-conduit\u001b[39m\n\n \u001b[31m❯\u001b[39m backend/models/index.test.js \u001b[2m(\u001b[22m\u001b[2m0 test\u001b[22m\u001b[2m)\u001b[22m\n\n\u001b[31m⎯⎯⎯⎯⎯⎯\u001b[39m\u001b[1m\u001b[41m Failed Suites 1 \u001b[",
+        "commit": "",
+        "seconds": 261.9
+      }
+    },
+    {
+      "ts": 1797064479.093,
+      "kind": "task.start",
+      "data": {
+        "task": "T02",
+        "title": "Add reading list API endpoints"
+      }
+    },
+    {
+      "ts": 1797064599.489,
+      "kind": "task.test_written",
+      "data": {
+        "task": "T02",
+        "result": "exit 1",
+        "green": false
+      }
+    },
+    {
+      "ts": 1797065030.924,
+      "kind": "task.attempt_failed",
+      "data": {
+        "task": "T02",
+        "attempt": 1,
+        "reason": "acceptance test red",
+        "result": "exit 1"
+      }
+    },
+    {
+      "ts": 1797065266.979,
+      "kind": "task.blocked",
+      "data": {
+        "task": "T02",
+        "note": "run deadline reached",
+        "commit": "",
+        "seconds": 787.9
+      }
+    },
+    {
+      "ts": 1797065266.98,
+      "kind": "phase.stop_new_tasks",
+      "data": {
+        "at": "2:17:46 PM"
+      }
+    },
+    {
+      "ts": 1797065266.981,
+      "kind": "phase.final",
+      "data": {}
+    },
+    {
+      "ts": 1797065267.704,
+      "kind": "final.gate",
+      "data": {
+        "result": "12 passed, 0 failed, 0 errors",
+        "regressions": 0,
+        "sha": "5e127d8569b300e0a21dc2c20ea680da4967b1aa"
+      }
+    },
+    {
+      "ts": 1797065267.704,
+      "kind": "run.finished",
+      "data": {
+        "tasks_done": 0,
+        "tasks": 8,
+        "crs_applied": 0
+      }
+    }
+  ],
+  "integrity": {
+    "chain_ok": true,
+    "events": 28,
+    "chain_head": "9e11f79d706ead11b2f7c5da6e5aa1e69360df4bb87ed12d55c1fd06be61c662",
+    "config_hash": "e10c3f19523bba8050069c0c7269e635b0648dd8cd58516b5bff82cc42146aa6",
+    "endpoint_allowlist": [
+      "127.0.0.1",
+      "tokens.therixai.com"
+    ],
+    "models": [
+      "event/qwen3-coder-next",
+      "local/mlx-community/Qwen3-Coder-30B-A3B-Instruct-3bit"
+    ]
+  },
+  "limitations": [],
+  "browser": null,
+  "questions": [
+    {
+      "questions": [
+        "The 51st article is rejected with a 403 Forbidden status to prevent silent failures and clearly communicate the limit.",
+        "The 'date saved' is stored as a timestamp (e.g., createdAt) on the reading list entry.",
+        "The reading list is per-user and isolated; users cannot see others' saved articles.",
+        "The 'Save for later' button is only visible to authenticated users (i.e., after successful sign-in).",
+        "Existing functionality (e.g., favorites, comments, profiles) remains unchanged and unaffected by reading list features.",
+        "The article slug uniquely identifies the article for save/delete operations.",
+        "The reading list does not affect article availability or visibility elsewhere (e.g., feed, search)."
+      ],
+      "wait_s": 120.0
+    }
+  ],
+  "answers": []
+}
