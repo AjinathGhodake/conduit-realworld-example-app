@@ -232,6 +232,48 @@ const deleteArticle = async (req, res, next) => {
   }
 };
 
+const { ReadingList } = require("../models");
+
+// ... existing code ...
+
+//* Save Article
+const saveArticle = async (req, res, next) => {
+  try {
+    const { loggedUser } = req;
+    if (!loggedUser) throw new UnauthorizedError();
+
+    const { slug } = req.params;
+    const article = await Article.findOne({ where: { slug } });
+    if (!article) throw new NotFoundError("Article");
+
+    // Check if user has reached the 50-article limit
+    const savedCount = await ReadingList.count({ 
+      where: { userId: loggedUser.id } 
+    });
+    if (savedCount >= 50) {
+      return res.status(403).json({ 
+        errors: { body: ["Maximum reading list size (50) exceeded"] } 
+      });
+    }
+
+    // Create or find the reading list entry
+    await ReadingList.findOrCreate({
+      where: {
+        userId: loggedUser.id,
+        articleId: article.id
+      },
+      defaults: {
+        userId: loggedUser.id,
+        articleId: article.id
+      }
+    });
+
+    res.status(200).json({ message: "Article saved" });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   allArticles,
   createArticle,
@@ -239,4 +281,5 @@ module.exports = {
   updateArticle,
   deleteArticle,
   articlesFeed,
+  saveArticle,
 };
